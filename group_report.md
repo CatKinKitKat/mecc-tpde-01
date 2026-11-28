@@ -62,6 +62,9 @@ nocite: |
 | Achados fortes | DNS/ASN, pelouros, orçamento 2026, 191 contratos públicos |
 | Pendente | ExifTool, Mapa de Pessoal 2026, fornecedores TI |
 
+: Tabela 1. Resumo executivo
+
+
 - Âmbito: caraterizar a exposição pública da organização sem tráfego direto para os seus sistemas.
 - Estado: presença digital consolidada — portal institucional [@sines_pt], portal de serviços online [@servicosonline_portal], ficha no gov.pt [@gov_pt_sines].
 - Destaques: 17 subdomínios via `subfinder`, mapa de pessoal público [@despacho_pessoal], padrão de correio `@mun-sines.pt` [@gov_pt_sines; @conselheiro_pdf], GOP 2025-2029 com 220 páginas [@gop_2025_2029].
@@ -83,6 +86,9 @@ A recolha cobriu cinco áreas: presença física, pegada lógica, metadados, col
 | NIPC | 502 563 010 | [@conselheiro_pdf] |
 | Balcão | Espaço Cidadão de Porto Covo, Rua do Mar n.º 4, 7520-437 Porto Covo | [@gov_pt_sines] |
 
+: Tabela 2. Identificação da organização e presença física
+
+
 - Registo WHOIS: `sines.pt` ativo desde 1988-06-30, alterado a 2023-08-02; administrador Município de Sines.
 - Segurança física: sem observação visual; apenas informação pública.
 - São Marcos / ZIL 2: referências documentais históricas; ocupação operacional atual por confirmar.
@@ -97,16 +103,25 @@ A recolha cobriu cinco áreas: presença física, pegada lógica, metadados, col
 | MX em `sines.pt` | nenhum | Anexo C |
 | MX em `mun-sines.pt` | pref. 10 → \url{munsines-pt0i.mail.protection.outlook.com} | Anexo J |
 
+: Tabela 3. Registos DNS observados
+
+
 | Domínio | IP | AS / PTR | Nota |
 |---|---|---|---|
 | \url{sines.pt} | \url{195.23.140.168} | rota AS1897; `AS2860-MNT` | NOS Comunicações |
 | \url{servicosonline.sines.pt} | \url{213.228.152.6} | AS13156; PTR `netvisao.pt` | portal de serviços |
 | \url{sig.sines.pt} | \url{213.228.152.4} | AS13156; PTR `netvisao.pt` | SinesGeo [@sines_geo] |
 
+: Tabela 4. Domínios e endereçamento atual
+
+
 | Prefixo | Entidade | AS | Estado |
 |---|---|---|---|
 | \url{195.23.140.0/24} | NOS Comunicações, S.A. | rota AS1897; maintainer AS2860 | verificado |
 | \url{213.228.152.0/24} | NOWO Communications, S.A. | AS13156 | verificado |
+
+: Tabela 5. Blocos de rede e sistemas autónomos
+
 
 | Endereço histórico | Atribuição | Estado |
 |---|---|---|
@@ -114,6 +129,9 @@ A recolha cobriu cinco áreas: presença física, pegada lógica, metadados, col
 | \url{62.28.222.60} | Serviços de Comunicações e Multimédia | preliminar; falta histórico DNS |
 | \url{193.126.238.122} | NOS | índices passivos |
 | \url{195.23.140.168} | NOS | atual |
+
+: Tabela 6. Endereços históricos associados a sines.pt
+
 
 - `subfinder`: 17 subdomínios.
 - Exemplos: \url{www.sines.pt}, \url{servicosonline.sines.pt}, \url{sig.sines.pt}, `biblioteca`, `arquivo`, `centrodeartes`.
@@ -133,6 +151,9 @@ A recolha cobriu cinco áreas: presença física, pegada lógica, metadados, col
 | 6 PDFs / ExifTool | Xerox AltaLink C8135; iTextSharp; autores | pendente de verificação |
 | `Zone.Identifier` | `ZoneId=3`; `HostUrl`/`ReferrerUrl` em \url{www.sines.pt} | artefacto local do Windows, não exposição da CMS |
 
+: Tabela 7. Documentos públicos e metadados
+
+
 - Wayback CDX: 20 capturas, 2007-03-28 a 2016-06-25 [@wayback].
 - Fugas: sem resultados específicos em GitHub, Pastebin ou motores genéricos.
 - HIBP por domínio: não consultado (sem credencial de API).
@@ -146,6 +167,9 @@ A recolha cobriu cinco áreas: presença física, pegada lógica, metadados, col
 | PDF do conselheiro | Hélder Guerreiro, CDU, sem delegações [@conselheiro_pdf] | contexto político |
 | LinkedIn | nomes não confirmados | não usar |
 | Correio | `@mun-sines.pt`, não `@sines.pt` [@gov_pt_sines; @conselheiro_pdf] | padrão institucional |
+
+: Tabela 8. Fontes de inteligência sobre colaboradores
+
 
 - Pelouros: Álvaro dos Santos Beijinha (Presidente), Fernanda Maria da Silva Duarte, Ana Isabel Dias Correia [@despacho_pelouros_2025].
 - Áreas: administração, finanças, tecnologia, urbanismo, obras, ambiente, educação, habitação, cultura, saúde, ação social.
@@ -162,6 +186,9 @@ A recolha cobriu cinco áreas: presença física, pegada lógica, metadados, col
 | Mapa de Pessoal 2026 | 636 postos, 564 preenchidos, 72 vagos | pendente |
 | Fornecedores TI | Aquasis, Visualforma, SECTOR ZERO, Wire Maze; 55.832,41 € | pendente |
 
+: Tabela 9. Informação de negócio e relacionamentos
+
+
 ### 3. Modelação de Ameaças
 
 #### 3.1 Ativos Críticos
@@ -174,6 +201,9 @@ A recolha cobriu cinco áreas: presença física, pegada lógica, metadados, col
 | Mapa de pessoal e despachos | [@despacho_pessoal; @despacho_pelouros_2025] |
 | Dados orçamentais | [@gop_2025_2029; @gop_2026_2030] |
 
+: Tabela 10. Ativos críticos
+
+
 #### 3.2 Ameaças e Agentes
 
 | Ameaça | Vetor | Evidência |
@@ -182,6 +212,9 @@ A recolha cobriu cinco áreas: presença física, pegada lógica, metadados, col
 | Falsificação de fornecedores | contratos e concursos | [@contratacao; @concurso_vigilancia] |
 | Falsificação de mensagens internas | domínios de correio distintos, EOP | Anexo J |
 | Reconstrução de páginas | Wayback | [@wayback] |
+
+: Tabela 11. Ameaças e agentes
+
 
 #### 3.3 Superfície de Ataque
 
@@ -199,6 +232,9 @@ A recolha cobriu cinco áreas: presença física, pegada lógica, metadados, col
 | Clonagem do portal de serviços | portal real como referência [@servicosonline_portal] |
 | Campanhas dirigidas a vereadores | pelouros publicados [@despacho_pelouros_2025] |
 
+: Tabela 12. Vetores de ataque
+
+
 ### 4. Conclusão e Medidas de Recomendacao
 
 #### 4.1 Plano de Mitigação e Remediacao
@@ -210,6 +246,9 @@ A recolha cobriu cinco áreas: presença física, pegada lógica, metadados, col
 | Monitorizar certificados e subdomínios | `sines.pt` | [@crtsh] |
 | Definir política para páginas antigas | Wayback | [@wayback] |
 | Rever Mapa de Pessoal e pelouros | engenharia social | [@despacho_pessoal; @despacho_pelouros_2025] |
+
+: Tabela 13. Plano de mitigação e remediação
+
 
 #### 4.2 Mecanismos de Deteção
 
