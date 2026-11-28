@@ -21,6 +21,7 @@ Alvo: Câmara Municipal de Sines (`sines.pt`)
 - `gelson/findings.md`, `gelson/TPDE-OSINT-SINES.*` — notas de origem do Gelson (pré-merge)
 - `group_report.md` — relatório em prosa, pronto para Pandoc
 - `main.bib` — bibliografia completa usada no relatório
+- `verification.md` — auditoria independente das afirmações do Gelson
 - `group_report.pdf` — draft gerado a partir do Markdown
 - `disclaimer.md` — declaração de uso de IA
 - `build_report.py` — script Python que chama o template de relatório

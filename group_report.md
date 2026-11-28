@@ -40,6 +40,11 @@ nocite: |
   @servicos_online_page
   @servicosonline_portal
   @ripe
+  @sines_geo
+  @despacho_pelouros_2025
+  @gop_2026_2030
+  @projetos_sines
+  @trinta_contratos_2026
 ---
 
 # TPDE - Grupo 12
@@ -60,29 +65,29 @@ A recolha seguiu as cinco áreas previstas no enunciado: identificação da orga
 
 #### 2.1 Identificação da Organização e Presença Física
 
-A sede do município situa-se no Largo Ramos da Costa, 7520-159 Sines, nas coordenadas 37.954653, -8.864333, com o contacto telefónico 269 630 600 e o endereço \url{info@mun-sines.pt} [@gov_pt_sines]. O portal oficial é \url{www.sines.pt} [@sines_pt] e o município dispõe ainda do Espaço Cidadão de Porto Covo, na Rua do Mar, n.º 4, 7520-437 Porto Covo [@gov_pt_sines]. O registo WHOIS indica que \url{sines.pt} está ativo desde 30 de junho de 1988, com alteração a 2 de agosto de 2023, e identifica como administrador o Município de Sines, com sede no Largo Ramos da Costa. O NIPC 502 563 010 e a morada completa constam de um PDF institucional [@conselheiro_pdf]. Foram ainda identificadas referências públicas a estruturas de atendimento em Porto Covo, instalações técnicas em São Marcos e serviços operacionais na Zona Industrial Ligeira 2 (ZIL 2).
+A sede do município situa-se no Largo Ramos da Costa, 7520-159 Sines, nas coordenadas 37.954653, -8.864333, com o contacto telefónico 269 630 600 e o endereço \url{info@mun-sines.pt} [@gov_pt_sines]. O portal oficial é \url{www.sines.pt} [@sines_pt] e o município dispõe ainda do Espaço Cidadão de Porto Covo, na Rua do Mar, n.º 4, 7520-437 Porto Covo [@gov_pt_sines]. O registo WHOIS indica que \url{sines.pt} está ativo desde 30 de junho de 1988, com alteração a 2 de agosto de 2023, e identifica como administrador o Município de Sines, com sede no Largo Ramos da Costa. O NIPC 502 563 010 e a morada completa constam de um PDF institucional [@conselheiro_pdf]. Foram ainda identificadas referências públicas ao Espaço Cidadão em Porto Covo [@gov_pt_sines], bem como referências documentais históricas a um edifício técnico municipal na zona de São Marcos e a intervenções na Zona Industrial Ligeira 2 (ZIL 2), cuja ocupação operacional atual carece de confirmação em documentação de 2025/2026.
 
 Quanto à segurança física, não foi efetuada observação visual direta. A pesquisa identificou, contudo, um concurso público de 2024 para serviços de vigilância, assistência balnear e patrulhamento [@concurso_vigilancia], bem como a secção de contratação do município, onde esse tipo de informação é publicado [@contratacao].
 
 #### 2.2 Pegada Lógica e de Infraestrutura
 
-O registo WHOIS enumera os servidores `A.DNS.PT` a `NS2.NIC.FR`, mas a resolução atual aponta para `dns3`, `dns4`, `dns7` e `dns8.cloudns.net`. Esta divergência sugere que a informação de registo não foi atualizada após uma mudança de fornecedor de DNS. A ferramenta `subfinder` identificou dezassete subdomínios, entre os quais `www`, `servicosonline`, `biblioteca`, `arquivo`, `centrodeartes`, `informa`, `nautical`, `tasquinhas` e `sig`. O serviço crt.sh devolveu dezasseis registos e três nomes únicos: \url{*.sines.pt}, \url{sines.pt} e \url{informa.sines.pt} [@crtsh]. O histórico de resolução mostra quatro endereços ao longo do tempo: \url{193.227.239.57} (Claranet, até 2017), \url{62.28.222.60} (Serviços de Comunicações e Multimédia, até 2021), \url{193.126.238.122} (NOS, julho de 2025) e o atual \url{195.23.140.168} (NOS, outubro de 2026). O domínio \url{servicosonline.sines.pt} resolve para \url{213.228.152.6} e \url{sig.sines.pt} para \url{213.228.152.4}, ambos no AS13156 (NOWO), com nomes inversos coerentes com a Netvisão. Os quatro servidores ClouDNS têm os IPv4 \url{185.136.96.88}, \url{185.136.97.88}, \url{185.136.98.88} e \url{185.136.99.88}.
+O registo WHOIS enumera os servidores `A.DNS.PT` a `NS2.NIC.FR`, mas a resolução atual aponta para `dns3`, `dns4`, `dns7` e `dns8.cloudns.net`. Esta divergência sugere que a informação de registo não foi atualizada após uma mudança de fornecedor de DNS. A ferramenta `subfinder` identificou dezassete subdomínios, entre os quais `www`, `servicosonline`, `biblioteca`, `arquivo`, `centrodeartes`, `informa`, `nautical`, `tasquinhas` e `sig`. O serviço crt.sh devolveu dezasseis registos e três nomes únicos: \url{*.sines.pt}, \url{sines.pt} e \url{informa.sines.pt} [@crtsh]. Registos passivos (`rapiddns` e índices públicos) associam o domínio e subdomínios de \url{sines.pt} aos endereços \url{62.28.222.60}, \url{193.126.238.122} e ao atual \url{195.23.140.168} (NOS Comunicações, S.A., bloco \url{195.23.140.0/24}, rota originada em AS1897 com maintainer `AS2860-MNT`). Notas preliminares do grupo referem ainda um registo anterior atribuído à Claranet (\url{193.227.239.57}) e datas de última observação, que aguardam exportação de histórico DNS para validação. As consultas atuais confirmam \url{servicosonline.sines.pt} → \url{213.228.152.6} e \url{sig.sines.pt} → \url{213.228.152.4}, ambos no AS13156 (NOWO), com PTR `netvisao.pt`; o portal SinesGeo está disponível em \url{sig.sines.pt} [@sines_geo]. Os quatro servidores ClouDNS têm os IPv4 \url{185.136.96.88}, \url{185.136.97.88}, \url{185.136.98.88} e \url{185.136.99.88}, conforme anexo J.
 
-O endereço A é \url{195.23.140.168}. O WHOIS do intervalo \url{195.23.140.0/24} atribui-o à NOS Comunicações, S.A., com a organização `ORG-TPS1-RIPE` e `mnt-by AS2860-MNT`. O serviço RIPEstat confirmou o prefixo agregado \url{195.23.0.0/16}, sem devolver o número de sistema autónomo [@ripe]. No que toca a serviços externos, o portal de serviços online encontra-se em \url{servicosonline.sines.pt} [@servicosonline_portal] e é referido na página «Serviços Online» do sítio institucional [@servicos_online_page]. Não foi observado registo MX em \url{sines.pt}; o domínio de correio \url{mun-sines.pt}, porém, apresenta um registo MX com preferência 10 para \url{munsines-pt0i.mail.protection.outlook.com}, com os endereços \url{52.101.209.31} e \url{2a01:111:f403:ca04::e}, associados ao AS8075 da Microsoft e ao Exchange Online Protection. Também não surgiram resultados para AnyConnect, Citrix, Office365 ou hash de favicon.
+O endereço A é \url{195.23.140.168}. O WHOIS do intervalo \url{195.23.140.0/24} atribui-o à NOS Comunicações, S.A., com a organização `ORG-TPS1-RIPE` e `mnt-by AS2860-MNT`. O serviço RIPEstat confirmou o prefixo agregado \url{195.23.0.0/16}, sem devolver o número de sistema autónomo [@ripe]. No que toca a serviços externos, o portal de serviços online encontra-se em \url{servicosonline.sines.pt} [@servicosonline_portal] e é referido na página «Serviços Online» do sítio institucional [@servicos_online_page]. Não foi observado registo MX em \url{sines.pt}; o domínio de correio \url{mun-sines.pt}, porém, apresenta um registo MX com preferência 10 para \url{munsines-pt0i.mail.protection.outlook.com}, padrão associado ao Microsoft Exchange Online Protection (AS8075). Os endereços do serviço são dinâmicos, pelo que os IPs das notas preliminares não devem ser tratados como fixos. Também não surgiram resultados para AnyConnect, Citrix, Office365 ou hash de favicon.
 
 #### 2.3 Análise de Metadados e Ficheiros Expostos
 
-A análise de documentos públicos revelou um PDF de um conselheiro municipal com nome, mandato de 2017/2021, filiação partidária, contacto \url{geral@mun-sines.pt}, telefone, fax e NIPC [@conselheiro_pdf]. O documento «Grandes Opções do Plano e Orçamento 2025-2029» ocupa 220 páginas [@gop_2025_2029] e o «Relatório Anual de Avaliação» de 2010, 25 páginas, aborda riscos de corrupção [@relatorio_2010]. A pesquisa por \url{filetype:pdf} devolveu ainda boletins como *Sines em Agenda*, *SINEENSE* e *Sines Municipal*. A análise com ExifTool 13.64 de seis PDFs identificou duas atas produzidas por uma impressora Xerox AltaLink C8135 e quatro documentos criados em Microsoft Word 2019/365 e processados com iTextSharp 5.5.13.1; os campos de autoria incluem Vera Sousa, Liliana Duarte, Dina Justo e Cristina Torpes. Nos seis ficheiros, o fluxo alternativo Zone.Identifier registou ZoneId=3 e URLs de origem em \url{www.sines.pt}.
+A análise de documentos públicos revelou um PDF de um conselheiro municipal com nome, mandato de 2017/2021, filiação partidária, contacto \url{geral@mun-sines.pt}, telefone, fax e NIPC [@conselheiro_pdf]. O documento «Grandes Opções do Plano e Orçamento 2025-2029» ocupa 220 páginas [@gop_2025_2029] e o «Relatório Anual de Avaliação» de 2010, 25 páginas, aborda riscos de corrupção [@relatorio_2010]. A pesquisa por \url{filetype:pdf} devolveu ainda boletins como *Sines em Agenda*, *SINEENSE* e *Sines Municipal*. Numa recolha exploratória preliminar sobre seis ficheiros PDF descarregados do portal institucional foram reportados indícios de digitalização em equipamento Xerox AltaLink C8135 e processamento via Microsoft Word/iTextSharp, bem como nomes de autoria compatíveis com trabalhadores de despachos públicos municipais. Não tendo sido arquivados os ficheiros originais nem o registo de saída do ExifTool, estes resultados permanecem por verificar independentemente. Nota técnica: o fluxo alternativo NTFS `Zone.Identifier` com `ZoneId=3` é gerado localmente pelo sistema Windows no momento da transferência e não constitui exposição de metadados pela entidade alvo.
 
 O arquivo histórico foi consultado através do CDX do Wayback Machine, que devolveu vinte capturas entre 28 de março de 2007 e 25 de junho de 2016 para \url{sines.pt} e \url{www.sines.pt} [@wayback]. Nas verificações de fugas de dados não foram encontrados resultados específicos em GitHub, Pastebin ou motores de busca genéricos; importa notar que a consulta por domínio ao Have I Been Pwned não foi efetuada por falta de credencial de API.
 
 #### 2.4 Inteligência sobre Colaboradores
 
-Um despacho de 2025 discrimina a afetação de trabalhadores por unidade orgânica e permite reconstruir a estrutura interna: Gabinete de Apoio à Presidência e Vereação, Divisão de Administração e Finanças, Divisão Jurídica, Divisão de Obras Municipais, Setor de Sistemas e Tecnologias de Informação e Unidade de Atendimento e Gestão Documental [@despacho_pessoal]. No setor de informática surgem quatro nomes completos, o que cria material suficiente para campanhas de *phishing* dirigido [@despacho_pessoal]. O PDF do conselheiro identifica Hélder Guerreiro, do CDU, sem delegações [@conselheiro_pdf]. O padrão de correio eletrónico é \url{@mun-sines.pt}, e não \url{@sines.pt} [@gov_pt_sines; @conselheiro_pdf]. Os resultados do LinkedIn não foram confirmados como funcionários e, por isso, não foram incorporados na análise. O Despacho n.º 45435/2025, de 10 de novembro, redistribuiu os pelouros por Álvaro dos Santos Beijinha (Presidente), Fernanda Maria da Silva Duarte e Ana Isabel Dias Correia, cobrindo administração, finanças, tecnologia, urbanismo, obras, ambiente, educação, habitação, cultura, saúde e ação social.
+Um despacho de 2025 discrimina a afetação de trabalhadores por unidade orgânica e permite reconstruir a estrutura interna: Gabinete de Apoio à Presidência e Vereação, Divisão de Administração e Finanças, Divisão Jurídica, Divisão de Obras Municipais, Setor de Sistemas e Tecnologias de Informação e Unidade de Atendimento e Gestão Documental [@despacho_pessoal]. No setor de informática surgem quatro nomes completos, o que cria material suficiente para campanhas de *phishing* dirigido [@despacho_pessoal]. O PDF do conselheiro identifica Hélder Guerreiro, do CDU, sem delegações [@conselheiro_pdf]. O padrão de correio eletrónico é \url{@mun-sines.pt}, e não \url{@sines.pt} [@gov_pt_sines; @conselheiro_pdf]. Os resultados do LinkedIn não foram confirmados como funcionários e, por isso, não foram incorporados na análise. O Despacho n.º 45435/2025, de 10 de novembro, redistribuiu os pelouros por Álvaro dos Santos Beijinha (Presidente), Fernanda Maria da Silva Duarte e Ana Isabel Dias Correia, cobrindo administração, finanças, tecnologia, urbanismo, obras, ambiente, educação, habitação, cultura, saúde e ação social [@despacho_pelouros_2025].
 
 #### 2.5 Informação de Negócio e Relacionamentos
 
-O sítio institucional dispõe de uma área de contratação com avisos e concursos [@contratacao], da qual se destaca o concurso de vigilância e balnear de 2024 [@concurso_vigilancia]. O Portal Autárquico da DGAL inclui secções de cooperação técnica e financeira e de protocolos e parcerias [@portal_autarquico]. A página «Opções do Plano / Orçamento» centraliza os documentos financeiros [@orcamento_page], tendo sido descarregados o GOP 2025-2029 [@gop_2025_2029] e o relatório de 2010 [@relatorio_2010]. As tentativas de acesso a contratos no Base.gov resultaram em HTTP 404, pelo que não foram usadas como evidência. O Mapa de Pessoal de 2026 prevê 636 postos, dos quais 564 preenchidos e 72 vagos (88,7% de ocupação), com sete postos em sistemas e tecnologias de informação, cinco preenchidos. O orçamento de 2026 é de 41,5 milhões de euros e entre janeiro e agosto foram identificados 191 contratos no valor aproximado de 8,9 milhões de euros. Foram ainda encontrados projetos financiados pelo Portugal 2020 e pelo PRR e contratos tecnológicos com Aquasis, Visualforma, SECTOR ZERO e Wire Maze, num total de 55.832,41 euros.
+O sítio institucional dispõe de uma área de contratação com avisos e concursos [@contratacao], da qual se destaca o concurso de vigilância e balnear de 2024 [@concurso_vigilancia]. O Portal Autárquico da DGAL inclui secções de cooperação técnica e financeira e de protocolos e parcerias [@portal_autarquico]. A página «Opções do Plano / Orçamento» centraliza os documentos financeiros [@orcamento_page], tendo sido descarregados o GOP 2025-2029 [@gop_2025_2029] e o relatório de 2010 [@relatorio_2010]. As tentativas de acesso a contratos no Base.gov resultaram em HTTP 404, pelo que não foram usadas como evidência. O orçamento municipal aprovado para 2026 ascende a cerca de 41,5 milhões de euros (41,467 milhões nas Grandes Opções do Plano e Orçamento 2026-2030) [@gop_2026_2030]. Entre janeiro e agosto de 2026 foram assinados 191 contratos públicos no valor aproximado de 8,9 milhões de euros, segundo agregação do Portal BASE [@trinta_contratos_2026]. Foram ainda identificados projetos cofinanciados pelo Portugal 2020 e pelo PRR [@projetos_sines]. Os números preliminares do Mapa de Pessoal de 2026 (636 postos, 564 preenchidos e 72 vagos) e o valor agregado de quatro contratos tecnológicos com Aquasis, Visualforma, SECTOR ZERO e Wire Maze (55.832,41 euros) não foram validados por falta dos documentos originais e devem ser tratados como pendentes de confirmação.
 
 ### 3. Modelação de Ameaças
 
@@ -102,7 +107,7 @@ A superfície de ataque é composta por portais web, formulários de pesquisa, s
 
 #### 3.4 Vetores de Ataque
 
-O vetor mais plausível é o *phishing* dirigido, ancorado no mapa de pessoal [@despacho_pessoal]. Um segundo vetor é o abuso de contratação e concursos públicos [@contratacao; @concurso_vigilancia]. Um terceiro vetor, de natureza passiva, é a clonagem do portal de serviços online para recolha de credenciais [@servicosonline_portal]. A lista de fornecedores tecnológicos e os pelouros identificados permitem campanhas direcionadas a fornecedores e vereadores.
+O vetor mais plausível é o *phishing* dirigido, ancorado no mapa de pessoal [@despacho_pessoal]. Um segundo vetor é o abuso de contratação e concursos públicos [@contratacao; @concurso_vigilancia]. Um terceiro vetor, de natureza passiva, é a clonagem do portal de serviços online para recolha de credenciais [@servicosonline_portal]. Os pelouros identificados permitem campanhas direcionadas a vereadores [@despacho_pelouros_2025].
 
 ### 4. Conclusão e Medidas de Recomendação
 
@@ -751,3 +756,108 @@ grandes_opcoes_do_plano_e_orcamento_2025_2029.pdf — 14393415 bytes
 gelson/TPDE-OSINT-SINES.docx — 24876 bytes
 gelson/TPDE-OSINT-SINES.pdf — 144128 bytes
 \end{lstlisting}
+
+
+### 14. Anexo J — Evidência adicional de verificação
+
+Capturas obtidas na auditoria; os ficheiros integrais estão em `recon/` e não são incorporados por limite de tamanho.
+
+### 14.1 Resolução e correio
+
+`recon/dns_extra.txt`:
+
+\begin{lstlisting}
+$ dig +short -x 195.23.140.168
+195-23-140-168.net.novis.pt.
+$ dig +short -x 213.228.152.6
+est-213-228-152-6.netvisao.pt.
+$ dig +short -x 213.228.152.4
+est-213-228-152-4.netvisao.pt.
+$ dig +short @185.136.96.88 servicosonline.sines.pt A
+213.228.152.6
+$ dig +short @185.136.96.88 sig.sines.pt A
+213.228.152.4
+$ dig +short mun-sines.pt MX
+10 munsines-pt0i.mail.protection.outlook.com.
+$ dig +short munsines-pt0i.mail.protection.outlook.com A
+52.101.68.25
+52.101.103.137
+52.101.91.162
+52.101.185.24
+$ dig +short munsines-pt0i.mail.protection.outlook.com AAAA
+2a01:111:f403:ca3c::a
+2a01:111:f403:ca09::a
+2a01:111:f403:c967::c
+2a01:111:f403:ca48::e
+\end{lstlisting}
+
+### 14.2 Sistemas autónomos
+
+`recon/asns.txt`:
+
+\begin{lstlisting}
+--- whois -h whois.ripe.net AS2860
+descr:          RIPE NCC ASN block
+mnt-by:         RIPE-NCC-HM-MNT
+as-name:        NOS_COMUNICACOES
+mnt-by:         RIPE-NCC-END-MNT
+mnt-by:         AS2860-MNT
+org-name:       NOS COMUNICACOES, S.A.
+country:        PT
+mnt-by:         RIPE-NCC-HM-MNT
+--- whois -h whois.ripe.net AS13156
+descr:          RIPE NCC ASN block
+mnt-by:         RIPE-NCC-HM-MNT
+as-name:        AS13156
+descr:          Palmela
+mnt-by:         RIPE-NCC-END-MNT
+mnt-by:         AS13156-MNT
+org-name:       NOWO COMMUNICATIONS, S.A.
+country:        PT
+--- ARIN AS8075
+ASNumber:       8068 - 8075
+ASName:         MICROSOFT-CORP-MSN-AS-BLOCK
+OrgName:        Microsoft Corporation
+Country:        US
+\end{lstlisting}
+
+### 14.3 Fontes web cruzadas
+
+`recon/web_evidence.txt`:
+
+\begin{lstlisting}
+# Verified public-source evidence (audit reconciliation, 2026-11-28)
+
+SinesGeo
+  https://www.sines.pt/pages/1544
+  "A Câmara Municipal de Sines disponibiliza o portal SinesGeo, acessível na seguinte ligação: https://sig.sines.pt"
+
+Despacho de pelouros, 10/11/2025
+  https://www.sines.pt/cmsines/uploads/writer_file/document/6614/despacho_20251110___redistribuicao_de_pelouros.pdf
+  "Despacho n.º 45435 / 2025 | 10/11/2025 | Redistribuição de Pelouros"
+  Presidente: Álvaro dos Santos Beijinha
+  Vereadora: Fernanda Maria da Silva Duarte
+  Vereadora: Ana Isabel Dias Correia
+
+Orcamento 2026
+  https://www.sines.pt/cmsines/uploads/document/file/12924/grandes_opcoes_do_plano_e_orcamento_2026_2030.pdf
+  "A previsão da receita para 2026 cifra-se em 41,5 milhões de euros."
+  Noticia oficial: "O orçamento para 2026 tem o valor de 41 milhões e 467 mil euros"
+
+Contratos publicos Jan-Ago 2026
+  https://trinta.ai/compradores/municipio-de-sines-502563010
+  "O Município de Sines (NIF 502563010) assinou 191 contratos públicos no valor de 8,9 M€ de janeiro a agosto de 2026, segundo o registo do Portal BASE."
+  "Dados: Portal BASE (IMPIC), edição de 5 de outubro de 2026"
+
+Projetos PRR / Portugal 2020
+  https://www.sines.pt/pages/362
+  Seccoes: "Projetos PRR - Programa de Recuperação e Resiliência" e "Projetos cofinanciados / PORTUGAL 2020"
+
+Rota RIPE 195.23.0.0/16
+  route: 195.23.0.0/16
+  descr: NOS COMUNICACOES S.A.
+  origin: AS1897
+  mnt-by: AS2860-MNT
+  (AS2860 e o maintainer; AS1897 e o origin da rota)
+\end{lstlisting}
+
