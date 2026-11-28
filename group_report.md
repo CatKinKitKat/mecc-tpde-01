@@ -53,75 +53,175 @@ nocite: |
 
 ### 1. Resumo Executivo
 
-Este trabalho aplica a etapa de recolha de informação da metodologia PTES à Câmara Municipal de Sines, com o objetivo de caraterizar a exposição pública da organização sem gerar tráfego direto para os seus sistemas. O domínio institucional confirmado é \url{sines.pt}; a hipótese inicial \url{cm-sines.pt} foi rejeitada após verificação. A análise combinou consultas WHOIS e DNS, fontes de transparência de certificados, arquivos históricos, motores de busca e documentação publicada pelo próprio município.
+| Item | Resultado |
+|---|---|
+| Alvo | Câmara Municipal de Sines |
+| Domínios | `sines.pt`, `mun-sines.pt`, `servicosonline.sines.pt`, `sig.sines.pt` |
+| Método | PTES, Intelligence Gathering, apenas fontes passivas |
+| Sem scan ativo | Nmap, Nessus, Nikto, dirbuster e bruteforce não executados |
+| Achados fortes | DNS/ASN, pelouros, orçamento 2026, 191 contratos públicos |
+| Pendente | ExifTool, Mapa de Pessoal 2026, fornecedores TI |
 
-O estado atual da organização é o de uma entidade com presença digital consolidada: portal institucional [@sines_pt], portal de serviços online [@servicosonline_portal] e ficha no portal gov.pt [@gov_pt_sines]. Entre os achados mais relevantes contam-se dezassete subdomínios, um mapa de pessoal publicado em 2025 [@despacho_pessoal], o padrão de correio eletrónico \url{@mun-sines.pt} [@gov_pt_sines; @conselheiro_pdf] e o plano de gestão para 2025-2029, com 220 páginas [@gop_2025_2029].
-
-As recomendações estratégicas passam por reduzir a exposição de documentação interna, acompanhar a emissão de certificados e subdomínios e preparar os colaboradores para campanhas de engenharia social construídas a partir de informação pública.
+- Âmbito: caraterizar a exposição pública da organização sem tráfego direto para os seus sistemas.
+- Estado: presença digital consolidada — portal institucional [@sines_pt], portal de serviços online [@servicosonline_portal], ficha no gov.pt [@gov_pt_sines].
+- Destaques: 17 subdomínios via `subfinder`, mapa de pessoal público [@despacho_pessoal], padrão de correio `@mun-sines.pt` [@gov_pt_sines; @conselheiro_pdf], GOP 2025-2029 com 220 páginas [@gop_2025_2029].
+- Ações: reduzir documentação exposta, monitorizar certificados/subdomínios e preparar colaboradores para *phishing* dirigido.
 
 ### 2. Inteligência Passiva
 
-A recolha seguiu as cinco áreas previstas no enunciado: identificação da organização e presença física, pegada lógica e de infraestrutura, análise de metadados e ficheiros expostos, inteligência sobre colaboradores e informação de negócio e relacionamentos.
+A recolha cobriu cinco áreas: presença física, pegada lógica, metadados, colaboradores e informação de negócio.
 
 #### 2.1 Identificação da Organização e Presença Física
 
-A sede do município situa-se no Largo Ramos da Costa, 7520-159 Sines, nas coordenadas 37.954653, -8.864333, com o contacto telefónico 269 630 600 e o endereço \url{info@mun-sines.pt} [@gov_pt_sines]. O portal oficial é \url{www.sines.pt} [@sines_pt] e o município dispõe ainda do Espaço Cidadão de Porto Covo, na Rua do Mar, n.º 4, 7520-437 Porto Covo [@gov_pt_sines]. O registo WHOIS indica que \url{sines.pt} está ativo desde 30 de junho de 1988, com alteração a 2 de agosto de 2023, e identifica como administrador o Município de Sines, com sede no Largo Ramos da Costa. O NIPC 502 563 010 e a morada completa constam de um PDF institucional [@conselheiro_pdf]. Foram ainda identificadas referências públicas ao Espaço Cidadão em Porto Covo [@gov_pt_sines], bem como referências documentais históricas a um edifício técnico municipal na zona de São Marcos e a intervenções na Zona Industrial Ligeira 2 (ZIL 2), cuja ocupação operacional atual carece de confirmação em documentação de 2025/2026.
+| Campo | Valor | Fonte |
+|---|---|---|
+| Sede | Largo Ramos da Costa, 7520-159 Sines | [@gov_pt_sines] |
+| Coordenadas | 37.954653, -8.864333 | [@gov_pt_sines] |
+| Telefone | 269 630 600 | [@gov_pt_sines] |
+| Correio | \url{info@mun-sines.pt}, \url{geral@mun-sines.pt} | [@gov_pt_sines; @conselheiro_pdf] |
+| Portal | \url{www.sines.pt} | [@sines_pt] |
+| NIPC | 502 563 010 | [@conselheiro_pdf] |
+| Balcão | Espaço Cidadão de Porto Covo, Rua do Mar n.º 4, 7520-437 Porto Covo | [@gov_pt_sines] |
 
-Quanto à segurança física, não foi efetuada observação visual direta. A pesquisa identificou, contudo, um concurso público de 2024 para serviços de vigilância, assistência balnear e patrulhamento [@concurso_vigilancia], bem como a secção de contratação do município, onde esse tipo de informação é publicado [@contratacao].
+- Registo WHOIS: `sines.pt` ativo desde 1988-06-30, alterado a 2023-08-02; administrador Município de Sines.
+- Segurança física: sem observação visual; apenas informação pública.
+- São Marcos / ZIL 2: referências documentais históricas; ocupação operacional atual por confirmar.
+- Concurso público de 2024 para vigilância e assistência balnear [@concurso_vigilancia]; área de contratação do município [@contratacao].
 
 #### 2.2 Pegada Lógica e de Infraestrutura
 
-O registo WHOIS enumera os servidores `A.DNS.PT` a `NS2.NIC.FR`, mas a resolução atual aponta para `dns3`, `dns4`, `dns7` e `dns8.cloudns.net`. Esta divergência sugere que a informação de registo não foi atualizada após uma mudança de fornecedor de DNS. A ferramenta `subfinder` identificou dezassete subdomínios, entre os quais `www`, `servicosonline`, `biblioteca`, `arquivo`, `centrodeartes`, `informa`, `nautical`, `tasquinhas` e `sig`. O serviço crt.sh devolveu dezasseis registos e três nomes únicos: \url{*.sines.pt}, \url{sines.pt} e \url{informa.sines.pt} [@crtsh]. Registos passivos (`rapiddns` e índices públicos) associam o domínio e subdomínios de \url{sines.pt} aos endereços \url{62.28.222.60}, \url{193.126.238.122} e ao atual \url{195.23.140.168} (NOS Comunicações, S.A., bloco \url{195.23.140.0/24}, rota originada em AS1897 com maintainer `AS2860-MNT`). Notas preliminares do grupo referem ainda um registo anterior atribuído à Claranet (\url{193.227.239.57}) e datas de última observação, que aguardam exportação de histórico DNS para validação. As consultas atuais confirmam \url{servicosonline.sines.pt} → \url{213.228.152.6} e \url{sig.sines.pt} → \url{213.228.152.4}, ambos no AS13156 (NOWO), com PTR `netvisao.pt`; o portal SinesGeo está disponível em \url{sig.sines.pt} [@sines_geo]. Os quatro servidores ClouDNS têm os IPv4 \url{185.136.96.88}, \url{185.136.97.88}, \url{185.136.98.88} e \url{185.136.99.88}, conforme anexo J.
+| Registo | Valor observado | Evidência |
+|---|---|---|
+| A | \url{195.23.140.168} | Anexo C |
+| NS | `dns3`, `dns4`, `dns7`, `dns8.cloudns.net` | Anexo C |
+| MX em `sines.pt` | nenhum | Anexo C |
+| MX em `mun-sines.pt` | pref. 10 → \url{munsines-pt0i.mail.protection.outlook.com} | Anexo J |
 
-O endereço A é \url{195.23.140.168}. O WHOIS do intervalo \url{195.23.140.0/24} atribui-o à NOS Comunicações, S.A., com a organização `ORG-TPS1-RIPE` e `mnt-by AS2860-MNT`. O serviço RIPEstat confirmou o prefixo agregado \url{195.23.0.0/16}, sem devolver o número de sistema autónomo [@ripe]. No que toca a serviços externos, o portal de serviços online encontra-se em \url{servicosonline.sines.pt} [@servicosonline_portal] e é referido na página «Serviços Online» do sítio institucional [@servicos_online_page]. Não foi observado registo MX em \url{sines.pt}; o domínio de correio \url{mun-sines.pt}, porém, apresenta um registo MX com preferência 10 para \url{munsines-pt0i.mail.protection.outlook.com}, padrão associado ao Microsoft Exchange Online Protection (AS8075). Os endereços do serviço são dinâmicos, pelo que os IPs das notas preliminares não devem ser tratados como fixos. Também não surgiram resultados para AnyConnect, Citrix, Office365 ou hash de favicon.
+| Domínio | IP | AS / PTR | Nota |
+|---|---|---|---|
+| \url{sines.pt} | \url{195.23.140.168} | rota AS1897; `AS2860-MNT` | NOS Comunicações |
+| \url{servicosonline.sines.pt} | \url{213.228.152.6} | AS13156; PTR `netvisao.pt` | portal de serviços |
+| \url{sig.sines.pt} | \url{213.228.152.4} | AS13156; PTR `netvisao.pt` | SinesGeo [@sines_geo] |
+
+| Prefixo | Entidade | AS | Estado |
+|---|---|---|---|
+| \url{195.23.140.0/24} | NOS Comunicações, S.A. | rota AS1897; maintainer AS2860 | verificado |
+| \url{213.228.152.0/24} | NOWO Communications, S.A. | AS13156 | verificado |
+
+| Endereço histórico | Atribuição | Estado |
+|---|---|---|
+| \url{193.227.239.57} | Claranet | preliminar; falta histórico DNS |
+| \url{62.28.222.60} | Serviços de Comunicações e Multimédia | preliminar; falta histórico DNS |
+| \url{193.126.238.122} | NOS | índices passivos |
+| \url{195.23.140.168} | NOS | atual |
+
+- `subfinder`: 17 subdomínios.
+- Exemplos: \url{www.sines.pt}, \url{servicosonline.sines.pt}, \url{sig.sines.pt}, `biblioteca`, `arquivo`, `centrodeartes`.
+- crt.sh: 16 registos; 3 nomes únicos — `*.sines.pt`, `sines.pt`, `informa.sines.pt` [@crtsh].
+- ClouDNS: `185.136.96.88`, `185.136.97.88`, `185.136.98.88`, `185.136.99.88` (Anexo J).
+- Correio: padrão Microsoft Exchange Online Protection (AS8075); IPs dinâmicos, não fixos.
+- Sem resultados para AnyConnect, Citrix, Office365 ou favicon hash.
 
 #### 2.3 Análise de Metadados e Ficheiros Expostos
 
-A análise de documentos públicos revelou um PDF de um conselheiro municipal com nome, mandato de 2017/2021, filiação partidária, contacto \url{geral@mun-sines.pt}, telefone, fax e NIPC [@conselheiro_pdf]. O documento «Grandes Opções do Plano e Orçamento 2025-2029» ocupa 220 páginas [@gop_2025_2029] e o «Relatório Anual de Avaliação» de 2010, 25 páginas, aborda riscos de corrupção [@relatorio_2010]. A pesquisa por \url{filetype:pdf} devolveu ainda boletins como *Sines em Agenda*, *SINEENSE* e *Sines Municipal*. Numa recolha exploratória preliminar sobre seis ficheiros PDF descarregados do portal institucional foram reportados indícios de digitalização em equipamento Xerox AltaLink C8135 e processamento via Microsoft Word/iTextSharp, bem como nomes de autoria compatíveis com trabalhadores de despachos públicos municipais. Não tendo sido arquivados os ficheiros originais nem o registo de saída do ExifTool, estes resultados permanecem por verificar independentemente. Nota técnica: o fluxo alternativo NTFS `Zone.Identifier` com `ZoneId=3` é gerado localmente pelo sistema Windows no momento da transferência e não constitui exposição de metadados pela entidade alvo.
+| Documento | Achado | Estado |
+|---|---|---|
+| PDF de conselheiro | nome, mandato 2017/2021, CDU, contacto, NIPC | verificado [@conselheiro_pdf] |
+| GOP 2025-2029 | 220 páginas | verificado [@gop_2025_2029] |
+| Relatório Anual 2010 | 25 páginas; riscos de corrupção | verificado [@relatorio_2010] |
+| Boletins | *Sines em Agenda*, *SINEENSE*, *Sines Municipal* | verificado via dork |
+| 6 PDFs / ExifTool | Xerox AltaLink C8135; iTextSharp; autores | pendente de verificação |
+| `Zone.Identifier` | `ZoneId=3`; `HostUrl`/`ReferrerUrl` em \url{www.sines.pt} | artefacto local do Windows, não exposição da CMS |
 
-O arquivo histórico foi consultado através do CDX do Wayback Machine, que devolveu vinte capturas entre 28 de março de 2007 e 25 de junho de 2016 para \url{sines.pt} e \url{www.sines.pt} [@wayback]. Nas verificações de fugas de dados não foram encontrados resultados específicos em GitHub, Pastebin ou motores de busca genéricos; importa notar que a consulta por domínio ao Have I Been Pwned não foi efetuada por falta de credencial de API.
+- Wayback CDX: 20 capturas, 2007-03-28 a 2016-06-25 [@wayback].
+- Fugas: sem resultados específicos em GitHub, Pastebin ou motores genéricos.
+- HIBP por domínio: não consultado (sem credencial de API).
 
 #### 2.4 Inteligência sobre Colaboradores
 
-Um despacho de 2025 discrimina a afetação de trabalhadores por unidade orgânica e permite reconstruir a estrutura interna: Gabinete de Apoio à Presidência e Vereação, Divisão de Administração e Finanças, Divisão Jurídica, Divisão de Obras Municipais, Setor de Sistemas e Tecnologias de Informação e Unidade de Atendimento e Gestão Documental [@despacho_pessoal]. No setor de informática surgem quatro nomes completos, o que cria material suficiente para campanhas de *phishing* dirigido [@despacho_pessoal]. O PDF do conselheiro identifica Hélder Guerreiro, do CDU, sem delegações [@conselheiro_pdf]. O padrão de correio eletrónico é \url{@mun-sines.pt}, e não \url{@sines.pt} [@gov_pt_sines; @conselheiro_pdf]. Os resultados do LinkedIn não foram confirmados como funcionários e, por isso, não foram incorporados na análise. O Despacho n.º 45435/2025, de 10 de novembro, redistribuiu os pelouros por Álvaro dos Santos Beijinha (Presidente), Fernanda Maria da Silva Duarte e Ana Isabel Dias Correia, cobrindo administração, finanças, tecnologia, urbanismo, obras, ambiente, educação, habitação, cultura, saúde e ação social [@despacho_pelouros_2025].
+| Fonte | Achado | Uso |
+|---|---|---|
+| Despacho 2025 | divisões e mapa de pessoal [@despacho_pessoal] | estrutura interna |
+| Despacho 45435/2025 | 3 responsáveis políticos e pelouros [@despacho_pelouros_2025] | alvos de engenharia social |
+| PDF do conselheiro | Hélder Guerreiro, CDU, sem delegações [@conselheiro_pdf] | contexto político |
+| LinkedIn | nomes não confirmados | não usar |
+| Correio | `@mun-sines.pt`, não `@sines.pt` [@gov_pt_sines; @conselheiro_pdf] | padrão institucional |
+
+- Pelouros: Álvaro dos Santos Beijinha (Presidente), Fernanda Maria da Silva Duarte, Ana Isabel Dias Correia [@despacho_pelouros_2025].
+- Áreas: administração, finanças, tecnologia, urbanismo, obras, ambiente, educação, habitação, cultura, saúde, ação social.
 
 #### 2.5 Informação de Negócio e Relacionamentos
 
-O sítio institucional dispõe de uma área de contratação com avisos e concursos [@contratacao], da qual se destaca o concurso de vigilância e balnear de 2024 [@concurso_vigilancia]. O Portal Autárquico da DGAL inclui secções de cooperação técnica e financeira e de protocolos e parcerias [@portal_autarquico]. A página «Opções do Plano / Orçamento» centraliza os documentos financeiros [@orcamento_page], tendo sido descarregados o GOP 2025-2029 [@gop_2025_2029] e o relatório de 2010 [@relatorio_2010]. As tentativas de acesso a contratos no Base.gov resultaram em HTTP 404, pelo que não foram usadas como evidência. O orçamento municipal aprovado para 2026 ascende a cerca de 41,5 milhões de euros (41,467 milhões nas Grandes Opções do Plano e Orçamento 2026-2030) [@gop_2026_2030]. Entre janeiro e agosto de 2026 foram assinados 191 contratos públicos no valor aproximado de 8,9 milhões de euros, segundo agregação do Portal BASE [@trinta_contratos_2026]. Foram ainda identificados projetos cofinanciados pelo Portugal 2020 e pelo PRR [@projetos_sines]. Os números preliminares do Mapa de Pessoal de 2026 (636 postos, 564 preenchidos e 72 vagos) e o valor agregado de quatro contratos tecnológicos com Aquasis, Visualforma, SECTOR ZERO e Wire Maze (55.832,41 euros) não foram validados por falta dos documentos originais e devem ser tratados como pendentes de confirmação.
+| Tema | Achado | Estado / Fonte |
+|---|---|---|
+| Orçamento 2026 | 41,467 M€ (≈ 41,5 M€) | verificado [@gop_2026_2030] |
+| Contratos | 191 contratos, 8,9 M€, jan–ago 2026 | verificado [@trinta_contratos_2026] |
+| Projetos | Portugal 2020 e PRR | verificado [@projetos_sines] |
+| Contratação municipal | avisos e concursos | verificado [@contratacao; @concurso_vigilancia] |
+| Portal Autarquico | cooperação e parcerias | verificado [@portal_autarquico] |
+| Mapa de Pessoal 2026 | 636 postos, 564 preenchidos, 72 vagos | pendente |
+| Fornecedores TI | Aquasis, Visualforma, SECTOR ZERO, Wire Maze; 55.832,41 € | pendente |
 
 ### 3. Modelação de Ameaças
 
-A transformação da informação recolhida em cenários de ameaça seguiu uma leitura conservadora: apenas foram consideradas hipóteses diretamente apoiadas em dados públicos.
-
 #### 3.1 Ativos Críticos
 
-São ativos críticos o domínio \url{sines.pt} e o portal institucional [@sines_pt], o portal de serviços online [@servicosonline_portal], a presença no gov.pt [@gov_pt_sines] e no Portal Autarquico [@portal_autarquico], bem como os documentos com mapa de pessoal [@despacho_pessoal], dados fiscais [@conselheiro_pdf] e informação orçamental [@gop_2025_2029].
+| Ativo | Evidência |
+|---|---|
+| \url{sines.pt}, portal institucional | [@sines_pt] |
+| \url{servicosonline.sines.pt} | [@servicosonline_portal] |
+| gov.pt e Portal Autarquico | [@gov_pt_sines; @portal_autarquico] |
+| Mapa de pessoal e despachos | [@despacho_pessoal; @despacho_pelouros_2025] |
+| Dados orçamentais | [@gop_2025_2029; @gop_2026_2030] |
 
 #### 3.2 Ameaças e Agentes
 
-O principal agente de ameaça é um ator de engenharia social que explora nomes reais e o padrão \url{@mun-sines.pt} [@despacho_pessoal; @gov_pt_sines]. A informação de contratação e os concursos publicados [@contratacao; @concurso_vigilancia] permitem ainda falsificar comunicações com fornecedores. As capturas históricas [@wayback] podem ser usadas para reconstruir páginas removidas e aumentar a credibilidade de mensagens falsas. A dependência do Exchange Online Protection e a existência de domínios de correio distintos reforçam o vetor de falsificação de mensagens internas.
+| Ameaça | Vetor | Evidência |
+|---|---|---|
+| *Phishing* dirigido | nomes reais + `@mun-sines.pt` | [@despacho_pessoal; @gov_pt_sines] |
+| Falsificação de fornecedores | contratos e concursos | [@contratacao; @concurso_vigilancia] |
+| Falsificação de mensagens internas | domínios de correio distintos, EOP | Anexo J |
+| Reconstrução de páginas | Wayback | [@wayback] |
 
 #### 3.3 Superfície de Ataque
 
-A superfície de ataque é composta por portais web, formulários de pesquisa, subdomínios públicos e ficheiros PDF indexados. Inclui também a área de serviços online [@servicosonline_portal]. Não foi feita qualquer verificação ativa destes elementos, em conformidade com o enunciado.
+- Portais web e área de serviços online [@servicosonline_portal].
+- Formulários de pesquisa e subdomínios públicos.
+- Ficheiros PDF indexados.
+- Sem verificação ativa.
 
 #### 3.4 Vetores de Ataque
 
-O vetor mais plausível é o *phishing* dirigido, ancorado no mapa de pessoal [@despacho_pessoal]. Um segundo vetor é o abuso de contratação e concursos públicos [@contratacao; @concurso_vigilancia]. Um terceiro vetor, de natureza passiva, é a clonagem do portal de serviços online para recolha de credenciais [@servicosonline_portal]. Os pelouros identificados permitem campanhas direcionadas a vereadores [@despacho_pelouros_2025].
+| Vetor | Justificação |
+|---|---|
+| Engenharia social passiva | mapa de pessoal [@despacho_pessoal] |
+| Abuso de contratação | avisos e concursos [@contratacao; @concurso_vigilancia] |
+| Clonagem do portal de serviços | portal real como referência [@servicosonline_portal] |
+| Campanhas dirigidas a vereadores | pelouros publicados [@despacho_pelouros_2025] |
 
-### 4. Conclusão e Medidas de Recomendação
+### 4. Conclusão e Medidas de Recomendacao
 
-#### 4.1 Plano de Mitigação e Remediação
+#### 4.1 Plano de Mitigação e Remediacao
 
-Recomenda-se rever a publicação de documentos com nomes, divisões e contactos internos [@despacho_pessoal], uniformizar a informação de DNS, monitorizar certificados e subdomínios através de fontes de transparência [@crtsh] e definir uma política de retirada de páginas antigas [@wayback]. Devem ser revistos também o Mapa de Pessoal e os despachos de pelouros, de forma a reduzir o material disponível para engenharia social.
+| Ação | Alvo | Evidência |
+|---|---|---|
+| Rever publicação de nomes/contactos | documentos internos | [@despacho_pessoal] |
+| Uniformizar DNS | WHOIS vs nameservers | Anexos C/J |
+| Monitorizar certificados e subdomínios | `sines.pt` | [@crtsh] |
+| Definir política para páginas antigas | Wayback | [@wayback] |
+| Rever Mapa de Pessoal e pelouros | engenharia social | [@despacho_pessoal; @despacho_pelouros_2025] |
 
 #### 4.2 Mecanismos de Deteção
 
-Devem ser criados alertas para alterações de registos DNS, novos subdomínios e certificados emitidos para \url{sines.pt} [@crtsh], bem como monitorização de marcas e domínios semelhantes. O portal de serviços online deve registar tentativas de acesso e correlacioná-las com origens suspeitas [@servicosonline_portal].
+- Alertas para novos subdomínios e certificados [@crtsh].
+- Monitorização de marcas e domínios semelhantes.
+- Registo de acessos ao portal de serviços online [@servicosonline_portal].
 
 #### 4.3 Considerações Finais
 
-A fase passiva forneceu elementos suficientes para modelar ameaças sem gerar tráfego direto para a organização. Os resultados devem ser consolidados antes da submissão final. Não foram executados scans ativos, bruteforce ou testes de exploração, cumprindo a restrição do enunciado.
+- Recolha passiva suficiente para modelar ameaças.
+- Sem scans ativos, bruteforce ou exploração.
+- Consolidar com as notas pré-merge em `amaro/` e `gelson/`.
 
 ### 5. Anexo A — Comandos e Dorks
 
