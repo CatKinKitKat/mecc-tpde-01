@@ -23,6 +23,8 @@ Alvo: Câmara Municipal de Sines (`sines.pt`)
 - `main.bib` — bibliografia completa usada no relatório
 - `verification.md` — auditoria independente das afirmações do Gelson
 - `group_report.pdf` — draft gerado a partir do Markdown
+- `presentation.md` — slides em Markdown para o template Beamer
+- `TPDE.2627.GRUPO.12.apresentacao.pdf` — apresentação gerada (16 slides)
 - `disclaimer.md` — declaração de uso de IA
 - `build_report.py` — script Python que chama o template de relatório
 - `build.sh` — wrapper alternativo em Bash
@@ -43,7 +45,18 @@ MECC_REPORT_TEMPLATE=/caminho/para/mecc-report-template python3 build_report.py
 
 Por omissão, `build_report.py` usa `../../Templates/mecc-report-template`.
 Também aceita `--input`, `--output` e `--template`.
-
+  
+## Gerar a apresentação
+  
+O template de slides está em:
+<https://github.com/CatKinKitKat/mecc-beamer-template>
+  
+```
+../../Templates/mecc-beamer-template/build-presentation.sh presentation.md "TPDE.2627.GRUPO.12.apresentacao.pdf"
+```
+  
+O output segue a nomenclatura do enunciado (`TPDE.2627.GRUPO.12.Y.Z`) e ficou com 16 slides (limite: 20).
+  
 ## Integração com o Gelson
 
 Adicionar os achados dele em `amaro/findings.md`, `gelson/findings.md` e `group_report.md`.
