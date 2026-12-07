@@ -262,7 +262,9 @@ Para detetar precocemente tentativas de abuso da marca ou alterações não auto
 
 A auditoria distinguiu registos públicos, capturas históricas, outputs DNS diretos e leads de índices terceiros. Não foram executados scans nem testes de exploração, mas as consultas DNS guardadas impedem afirmar que não houve qualquer tráfego direto. Antes da submissão final, claims não verificados (ExifTool, Mapa de Pessoal 2026, ocupação atual de instalações e fornecedores TI) devem ser confirmados com fontes primárias ou removidos.
 
-### 5. Anexo A — Comandos e Dorks
+# Anexos
+
+## Anexo A — Comandos e Dorks
 
 Para garantir a reprodutibilidade, registam-se os comandos e as consultas utilizados.
 
@@ -288,7 +290,7 @@ site:web.archive.org "sines.pt"
 
 Os resultados completos, organizados por pergunta, encontram-se em \url{amaro/findings.md}.
 
-### 6. Anexo B — WHOIS do domínio
+## Anexo B — WHOIS do domínio
 
 recon/whois_domain.txt:
 
@@ -373,7 +375,7 @@ sines.pt IN DS  13 2 E9649B4D1F2B050760B20EC3B4AF40DACFD9AF1E61D321DF6EDA9652DC1
 \end{lstlisting}
 
 
-### 7. Anexo C — Resolução DNS
+## Anexo C — Resolução DNS
 
 recon/dns.txt:
 
@@ -397,7 +399,7 @@ sines.pt.		3600	IN	TXT	"_globalsign-domain-verification=OseWdDZsnMD2JHqPdi3d9fJ6
 \end{lstlisting}
 
 
-### 8. Anexo D — WHOIS do endereço IP
+## Anexo D — WHOIS do endereço IP
 
 recon/whois_ip.txt:
 
@@ -474,7 +476,7 @@ source:         RIPE
 \end{lstlisting}
 
 
-### 9. Anexo E — Subdomínios (subfinder)
+## Anexo E — Subdomínios (subfinder)
 
 recon/subfinder.txt:
 
@@ -499,7 +501,7 @@ www.arquivo.sines.pt
 \end{lstlisting}
 
 
-### 10. Anexo F — Transparência de certificados (crt.sh)
+## Anexo F — Transparência de certificados (crt.sh)
 
 recon/crtsh.json:
 
@@ -685,7 +687,7 @@ recon/crtsh.json:
 \end{lstlisting}
 
 
-### 11. Anexo G — Histórico web (Wayback CDX)
+## Anexo G — Histórico web (Wayback CDX)
 
 recon/wayback.json:
 
@@ -779,7 +781,7 @@ recon/wayback.json:
 \end{lstlisting}
 
 
-### 12. Anexo H — theHarvester e fontes passivas
+## Anexo H — theHarvester e fontes passivas
 
 Resultados das consultas passivas. Ficheiros sem dados sao apresentados vazios.
 
@@ -885,7 +887,7 @@ recon/gau.txt:
 \end{lstlisting}
 
 
-### 13. Anexo I — Documentos PDF descarregados
+## Anexo I — Documentos PDF descarregados
 
 Os documentos abaixo foram descarregados e lidos. Os ficheiros completos estão em `recon/`, `amaro/` e `gelson/` e não são incorporados por limite de tamanho. As notas de origem estão em `amaro/` e `gelson/`.
 
@@ -897,11 +899,11 @@ gelson/TPDE-OSINT-SINES.pdf — 144128 bytes
 \end{lstlisting}
 
 
-### 14. Anexo J — Evidência adicional de verificação
+## Anexo J — Evidência adicional de verificação
 
 Capturas obtidas na auditoria; os ficheiros integrais estão em `recon/` e não são incorporados por limite de tamanho.
 
-### 14.1 Resolução e correio
+### Resolução e correio
 
 `recon/dns_extra.txt`:
 
@@ -930,7 +932,7 @@ $ dig +short munsines-pt0i.mail.protection.outlook.com AAAA
 2a01:111:f403:ca48::e
 \end{lstlisting}
 
-### 14.2 Sistemas autónomos
+### Sistemas autónomos
 
 `recon/asns.txt`:
 
@@ -960,7 +962,7 @@ OrgName:        Microsoft Corporation
 Country:        US
 \end{lstlisting}
 
-### 14.3 Fontes web cruzadas
+### Fontes web cruzadas
 
 `recon/web_evidence.txt`:
 

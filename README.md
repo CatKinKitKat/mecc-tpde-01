@@ -22,9 +22,9 @@ Alvo: Câmara Municipal de Sines (`sines.pt`)
 - `group_report.md` — relatório em prosa, pronto para Pandoc
 - `main.bib` — bibliografia completa usada no relatório
 - `verification.md` — auditoria independente das afirmações do Gelson
-- `group_report.pdf` — draft gerado a partir do Markdown
+- `TPDE.2627.GRUPO.12.relatorio.pdf` — draft gerado a partir do Markdown
 - `presentation.md` — slides em Markdown para o template Beamer
-- `TPDE.2627.GRUPO.12.apresentacao.pdf` — apresentação gerada (16 slides)
+- `TPDE.2627.GRUPO.12.apresentacao.pdf` — apresentação gerada (17 slides)
 - `disclaimer.md` — declaração de uso de IA
 - `build_report.py` — script Python que chama o template de relatório
 - `build.sh` — wrapper alternativo em Bash
@@ -64,4 +64,6 @@ O output segue a nomenclatura do enunciado (`TPDE.2627.GRUPO.12.Y.Z`) e ficou co
 
 Adicionar os achados dele em `amaro/findings.md`, `gelson/findings.md` e `group_report.md`.
 Novas fontes devem entrar em `main.bib` e ser citadas com chaves Pandoc (`@chave`).
-Depois, correr `python3 build_report.py` para atualizar o PDF.
+python3 build_report.py
+
+The report PDF is written as `TPDE.2627.GRUPO.12.relatorio.pdf` by default.

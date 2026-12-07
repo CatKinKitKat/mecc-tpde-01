@@ -3,7 +3,7 @@
 
 Defaults:
   input  = group_report.md
-  output = group_report.pdf
+  output = TPDE.2627.GRUPO.12.relatorio.pdf
   template = $MECC_REPORT_TEMPLATE, or ../../Templates/mecc-report-template
 """
 from __future__ import annotations
@@ -77,7 +77,7 @@ def resolve_from_script(value: str) -> Path:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", default="group_report.md", help="Markdown source")
-    parser.add_argument("--output", default="group_report.pdf", help="PDF destination")
+    parser.add_argument("--output", default="TPDE.2627.GRUPO.12.relatorio.pdf", help="PDF destination")
     parser.add_argument("--template", default=None, help="Path to mecc-report-template")
     args = parser.parse_args()
 
