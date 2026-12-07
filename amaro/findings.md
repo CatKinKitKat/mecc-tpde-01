@@ -2,10 +2,10 @@
 
 ## Ficha de Reconhecimento Passivo - Camara Municipal de Sines
 
-> TLDR: recon passivo executado, sem scan ativo.
+> TLDR: recolha em fontes públicas/índices e consultas DNS diretas registadas; não foram feitos scans nem exploração.
 
 Alvo: Camara Municipal de Sines (Moodle, 16 Nov 2026).
-Dominio confirmado: `sines.pt`. O palpite inicial `cm-sines.pt` estava errado e foi descartado.
+Domínio institucional indicado pelas fontes: `sines.pt`. `cm-sines.pt` foi hipótese inicial; a evidência específica usada para a descartar não foi preservada nesta auditoria.
 Executado: whois, dig, subfinder, theHarvester, curl, dorks Google/DDG, leitura de PDFs publicos.
 Nao executado: dirbuster/gobuster, Nmap, Nessus, Nikto, bruteforce, ataques.
 Merge com o Gelson: comparar outputs e consolidar no relatorio LaTeX.
@@ -24,11 +24,11 @@ Queries:
 - `site:gov.pt "Camara Municipal de Sines"`
 
 Info encontrada:
-- Sede: Largo Ramos da Costa, 7520-159 Sines; coords 37.954653,-8.864333; tel 269 630 600; info@mun-sines.pt .
+- Sede/contactos publicados: Largo Ramos da Costa, 7520-159 Sines; telefone 269 630 600; gov.pt indica info@mun-sines.pt. DGAL apresenta coordenadas 37.9545722,-8.8641678; coordenadas anteriormente anotadas não foram reconciliadas.
 - Portal oficial: www.sines.pt .
-- Balcao: Espaco Cidadao de Porto Covo, Rua do Mar n.4, 7520-437 Porto Covo .
-- WHOIS: `Domain: sines.pt`, admin Municipio de Sines, Largo Ramos Costa, 7520-159 Sines, PT; criado 1988-06-30, alterado 2023-08-02, `ACTIVE`.
-- NIPC 502 563 010 e morada Largo Ramos da Costa 21 A constam em PDF publico .
+- Porto Covo: há referência a atendimento em conteúdo arquivado; endereço Rua do Mar n.º 4 e funcionamento atual não foram confirmados nesta auditoria.
+- WHOIS DNS.PT (consulta 2026-12-06): domínio registado para Município de Sines; criação 06/03/2006; nameservers dns3/dns4/dns7/dns8.cloudns.net. A data 1988-06-30 que aparece no início do WHOIS é da zona .PT, não de sines.pt.
+- PDF biográfico arquivado em 2021 informa morada Largo Ramos da Costa 21 A e NIPC 502 563 010; evidência histórica, não confirmação atual.
 
 #### b) Seguranca fisica: perimetros, camaras e controlos de acesso
 
@@ -50,19 +50,19 @@ Info encontrada:
 > `whois sines.pt`
 > `dig sines.pt ANY +noall +answer`
 > `subfinder -d sines.pt -silent -o recon/subfinder.txt`
-> `curl -s "https://crt.sh/?q=%.sines.pt&output=json"` -> 200, 16 registos
+> `curl -s "https://crt.sh/?q=%.sines.pt&output=json"` -> artefacto guardado com 16 linhas, não 16 certificados únicos.
 
 Queries:
 - `site:crt.sh "sines.pt"`
 - `"sines.pt" -site:sines.pt`
 
 Info encontrada:
-- WHOIS: registo `ACTIVE`, criado 1988-06-30, alterado 2023-08-02; admin Municipio de Sines, Largo Ramos Costa, 7520-159 Sines, PT.
-- Nameserver no WHOIS: A.DNS.PT, B.DNS.PT, C.DNS.PT, D.DNS.PT, E.DNS.PT, G.DNS.PT, H.DNS.PT, NS.DNS.BR, NS2.NIC.FR.
-- NS autoritativos observados por `dig`: dns4.cloudns.net, dns3.cloudns.net, dns8.cloudns.net, dns7.cloudns.net (divergencia face ao WHOIS).
-- TXT: `_globalsign-domain-verification=...` (token publico de verificacao).
+- WHOIS: a linha `created: 1988-06-30` pertence ao ccTLD .PT no cabeçalho IANA. O registo específico DNS.PT lista sines.pt como criado em 06/03/2006 e titular Municipio de Sines.
+- A lista A.DNS.PT/B.DNS.PT/... no início do ficheiro é a infraestrutura do ccTLD .PT, não NS de sines.pt. O registo específico de sines.pt no WHOIS DNS.PT lista dns3/dns4/dns7/dns8.cloudns.net.
+- O snapshot DNS de 2026-11-28 também lista os quatro NS ClouDNS; outputs `dig` são consultas DNS diretas e não devem ser classificados como estritamente passivos.
+- TXT: o snapshot `dig` de 2026-11-28 registou um token GlobalSign; não repetir/publicar o valor completo nem inferir controlo atual.
 - `subfinder`: 17 subdominios, entre eles www, servicosonline, biblioteca, arquivo, centrodeartes, informa, nautical, tasquinhas, sig.
-- crt.sh: 16 registos, 3 nomes unicos: `*.sines.pt`, `sines.pt`, `informa.sines.pt` .
+- crt.sh: 16 linhas no artefacto guardado, 9 números de série únicos e 3 nomes: `*.sines.pt`, `sines.pt`, `informa.sines.pt`; não é um inventário atual.
 
 #### b) Enderecamento IP: netblocks, ASN e topologia externa
 
@@ -75,9 +75,9 @@ Queries:
 - `site:ripe.net "sines.pt"`
 
 Info encontrada:
-- A: `195.23.140.168`.
+- A: `195.23.140.168` no snapshot de 2026-11-28; estado atual não verificado.
 - WHOIS do IP: `195.23.140.0/24`, netname `NOS`, descr `NOS COMUNICACOES S.A.`, country PT, org `ORG-TPS1-RIPE`, mnt-by `AS2860-MNT`, abuse `abuse@nos.pt`.
-- RIPEstat network-info: prefixo `195.23.0.0/16`, ASN nao devolvido ; WHOIS IP mostra `mnt-by AS2860-MNT` (ASN 2860 por confirmar).
+- RIPE indica rota `195.23.0.0/16` com origin AS1897 e maintainer AS2860-MNT; o maintainer não é o origin. RDAP atribui o bloco /24 a NOS, sem provar controlo municipal do serviço.
 
 #### c) Servicos externos: cloud, VPN, Citrix, e-mail, favicon e tecnologias
 
@@ -91,8 +91,8 @@ Queries:
 
 Info encontrada:
 - Portal de servicos online em `servicosonline.sines.pt` , tambem linkado na pagina "Servicos Online" do site oficial .
-- Sem MX publico observado; o TXT Globalsign e o unico sinal de verificacao de dominio visto.
-- Sem resultados de AnyConnect, Citrix, Office365 ou favicon hash nesta execucao.
+- Sem resposta MX no snapshot de 2026-11-28; isto não prova ausência atual. O domínio `mun-sines.pt` devolveu um MX EOP nesse snapshot.
+- Pesquisas limitadas não encontraram AnyConnect, Citrix ou favicon hash; ausência de resultado não prova inexistência.
 - `theHarvester` DuckDuckGo nao encontrou IPs, emails, pessoas ou hosts.
 
 ### 3. Analise de Metadados e Ficheiros Expostos
@@ -108,7 +108,7 @@ Queries:
 - `site:sines.pt "@mun-sines.pt" OR "@sines.pt"`
 
 Info encontrada:
-- PDF de conselheiro: Helder Alexandre Gil Guerreiro, conselheiro, mandato 2017/2021, CDU; contacto `geral@mun-sines.pt`, +351 269 630 600, fax 269 633 022, NIPC 502 563 010 .
+- PDF biográfico arquivado em 2021: Hélder Alexandre Gil Guerreiro, mandato 2017/2021, CDU e sem delegações; conteúdo histórico verificado, não prova cargo atual.
 - PDF "Grandes Opcoes do Plano e Orcamento 2025-2029", 220 paginas .
 - PDF "Relatorio Anual de Avaliacao ... 2010", 25 paginas, riscos de corrupcao .
 - Dork `filetype:pdf` tambem devolveu boletins "Sines em Agenda", "SINEENSE" e "Sines Municipal".
@@ -123,8 +123,7 @@ Queries:
 - `"@mun-sines.pt" "password" OR "senha"`
 
 Info encontrada:
-- Sem resultados relevantes nos dorks acima.
-- Pastebin devolveu apenas paginas genericas, sem paste especifico do municipio.
+- As pesquisas GitHub realizadas em 2026-12-06 devolveram resultados de índice ambíguos; nenhum conteúdo foi validado como fuga municipal. Pastebin foi inconclusivo e HIBP não foi consultado; não afirmar ausência de fugas.
 
 #### c) Historico web: paginas e ficheiros removidos
 
@@ -134,7 +133,7 @@ Queries:
 - `site:web.archive.org "sines.pt"`
 
 Info encontrada:
-- Wayback CDX: 20 snapshots entre 2007-03-28 e 2016-06-25, urls `sines.pt` e `www.sines.pt` ; limite de 20 usado, existem mais.
+- Wayback CDX: 20 linhas preservadas na query limitada a 20, entre 2007-03-28 e 2016-06-25; não é inventário completo.
 
 #### d) Enumeracao muito leve de diretorios (opcional)
 
@@ -155,8 +154,7 @@ Queries:
 - `site:linkedin.com/company "Municipio de Sines"`
 
 Info encontrada:
-- Despacho de 2025 revela divisoes: Gabinete de Apoio a Presidencia e Vereacao, Divisao de Administracao e Financas, Divisao Juridica, Divisao de Obras Municipais, Sistemas e Tecnologias de Informacao, Unidade de Atendimento e Gestao Documental .
-- Nomes em TI: Elisabete Maria Rego Vera Ruivo, Goncalo Jose Gamito Pereira, Nadia da Conceicao Viegas da Silva, Ricardo Victor da Silva .
+- PDF de afetação de 2025 citado nos apontamentos não foi obtido nem capturado na pesquisa CDX específica; divisões e nomes atribuídos a esse documento permanecem não verificados.
 - Conselheiro Helder Guerreiro, CDU, sem delegacoes .
 - gov.pt descreve areas: saude, educacao, acao social, ambiente, transportes, comunicacoes, abastecimento, desporto, cultura, defesa do consumidor, protecao civil .
 - Resultados LinkedIn nao foram confirmados como funcionarios; nao usar sem validacao.
@@ -170,8 +168,7 @@ Queries:
 - `site:sines.pt "@"`
 
 Info encontrada:
-- Dominio de correio observado: `@mun-sines.pt`, nao `@sines.pt` .
-- Enderecos publicos: `info@mun-sines.pt` , `geral@mun-sines.pt` .
+- Endereços públicos observados: `info@mun-sines.pt` e `geral@mun-sines.pt`; isto não valida um padrão individual de email dos colaboradores.
 - theHarvester nao encontrou emails adicionais.
 
 #### c) Exposicao de e-mails corporativos em bases de fuga
@@ -181,7 +178,7 @@ Queries:
 - `"@mun-sines.pt" "breach" OR "vazamento"`
 
 Info encontrada:
-- Sem resultado especifico nesta execucao.
+- Nenhuma fuga foi confirmada. GitHub devolveu resultados de índice ambíguos; Pastebin foi inconclusivo e HIBP não foi consultado. Não concluir que não existem fugas.
 
 ### 5. Informacao de Negocio e Relacionamentos
 
@@ -194,7 +191,7 @@ Queries:
 Info encontrada:
 - Painel "Contratacao" no site oficial .
 - Concurso publico de vigilancia/balnear 2024 .
-- Portal Autarquico tem seccoes "Cooperacao Tecnica e Financeira" e "Protocolos / Parcerias" .
+- A ficha DGAL lista CIMAL, AMAGRA e uma entidade empresarial municipal; isso não comprova fornecedores de TI, acesso à infraestrutura ou dependência operacional.
 - Base.gov: dork encontrou contratos, mas os PDFs tentados devolveram 404; nao usar como evidencia.
 
 #### b) Dados financeiros, aquisicoes e tecnologias criticas
@@ -211,12 +208,12 @@ Info encontrada:
 
 ### 6. Modelacao de Ameacas
 
-- Ativos criticos: `sines.pt`, `servicosonline.sines.pt` , portal gov.pt .
-- Dados sensiveis em PDF: mapa de pessoal  e dados orcamentais .
-- Ameacas e agentes: phishing dirigido com nomes de funcionarios  e emails `@mun-sines.pt` .
-- Abuso de informacao de contratacao .
-- Superficie de ataque: portais web, area de servicos online , documentos publicos, formularios de pesquisa.
-- Vetores de ataque: engenharia social passiva ancorada no mapa de pessoal ; seguimento de concursos e fornecedores .
+- Ativos críticos/indicadores: `sines.pt`, perfis institucionais em `gov.pt`/Portal Autárquico e uma referência arquivada a `servicosonline.sines.pt`; disponibilidade e funções atuais do portal de serviços não foram verificadas.
+- Documentos públicos incluem informação de planeamento/orçamento; o Mapa de Pessoal 2026 não foi obtido e nomes/unidades nele atribuídos não foram verificados.
+- Ameaças hipotéticas: phishing/BEC usando dados públicos; não foi observado incidente e o padrão individual `@mun-sines.pt` não foi validado.
+- Fraude/BEC baseada em informação de contratação é apenas hipótese; TRINTA é agregador secundário e não se validaram fornecedores, contratos individuais ou acesso a sistemas.
+- Indicadores públicos observados: portal institucional, nomes de subdomínios nos artefactos recolhidos e PDFs históricos arquivados; disponibilidade atual, formulários e indexação não verificados.
+- Cenários de engenharia social baseiam-se em pelouros históricos e contactos gerais publicados; mapa de pessoal e padrão individual de email não verificados. Não se estabeleceu relação atual de fornecedores com a infraestrutura.
 
 ## Fontes
 

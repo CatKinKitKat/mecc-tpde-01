@@ -10,9 +10,40 @@ from __future__ import annotations
 
 import argparse
 import os
+import platform
+import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+
+TEX_DISTRIBUTIONS = {
+    "Linux": "TeX Live",
+    "Darwin": "MacTeX",
+    "Windows": "MiKTeX",
+}
+BUILD_TOOLS = ("xelatex", "latexmk", "biber", "pandoc")
+
+
+def tex_distribution_for(system: str | None = None) -> str:
+    system = system or platform.system()
+    try:
+        return TEX_DISTRIBUTIONS[system]
+    except KeyError as exc:
+        supported = ", ".join(TEX_DISTRIBUTIONS)
+        raise ValueError(f"Unsupported operating system '{system}'. Supported: {supported}.") from exc
+
+
+def check_build_requirements(
+    system: str | None = None, which=shutil.which
+) -> tuple[str, list[str]]:
+    system = system or platform.system()
+    distribution = tex_distribution_for(system)
+    required: list[str] = list(BUILD_TOOLS)
+    if system == "Windows":
+        required.append("bash")
+    missing = [command for command in required if which(command) is None]
+    return distribution, missing
 
 TEMPLATE_URL = "https://github.com/CatKinKitKat/mecc-report-template.git"
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -63,11 +94,31 @@ def main() -> int:
         print(f"Clonar {TEMPLATE_URL} e definir MECC_REPORT_TEMPLATE.", file=sys.stderr)
         return 1
 
+    system = platform.system()
+    try:
+        distribution, missing = check_build_requirements(system)
+    except ValueError as exc:
+        print(f"erro: {exc}", file=sys.stderr)
+        return 1
+    platform_name = "macOS" if system == "Darwin" else system
+    print(f"Platform: {platform_name} ({distribution})")
+    if missing:
+        print(f"erro: ferramentas em falta: {', '.join(missing)}", file=sys.stderr)
+        print(
+            f"Instale {distribution} e os comandos listados acima; "
+            "no Windows, use Bash (por exemplo, Git for Windows).",
+            file=sys.stderr,
+        )
+        return 1
+
     build_script = template / "build-report.sh"
+    command = [str(build_script), str(source), str(target)]
+    if system == "Windows":
+        command.insert(0, shutil.which("bash") or "bash")
     print(f"Template: {template}")
     print(f"Input:    {source}")
     print(f"Output:   {target}")
-    return subprocess.run([str(build_script), str(source), str(target)], check=False).returncode
+    return subprocess.run(command, check=False).returncode
 
 
 if __name__ == "__main__":

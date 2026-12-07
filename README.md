@@ -44,7 +44,10 @@ MECC_REPORT_TEMPLATE=/caminho/para/mecc-report-template python3 build_report.py
 ```
 
 Por omissão, `build_report.py` usa `../../Templates/mecc-report-template`.
-Também aceita `--input`, `--output` e `--template`.
+Também aceita `--input`, `--output` e `--template`. Antes de compilar, verifica o
+sistema operativo e os comandos necessários: Linux/TeX Live, macOS/MacTeX ou
+Windows/MiKTeX. `xelatex`, `latexmk`, `biber` e `pandoc` têm de estar no `PATH`;
+no Windows, também é necessário Bash (por exemplo, Git for Windows).
   
 ## Gerar a apresentação
   

@@ -1,0 +1,425 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://web.archive.org/web/20261107012426/https://www.sines.pt/pages/295",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "Largo Ramos da Costa, 21-A",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://web.archive.org/web/20250522201132/https://www.sines.pt/pages/763",
+      "title": "",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": 3,
+      "url": "https://www.gov.pt/entidades/camara-municipal-de-sines",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "Largo Ramos da Costa\n7520-159 SINES",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://portalautarquico.dgal.gov.pt/pt-PT/entidades-locais/concelhos/sines",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "Comunidade Intermunicipal do Alentejo Litoral",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://web.archive.org/web/20250407192817/https://www.sines.pt/pages/1544",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "A Câmara Municipal de Sines disponibiliza o portal SinesGeo",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://web.archive.org/web/20241222171936/https://www.sines.pt/pages/362",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "Projetos cofinanciados / PORTUGAL 2020",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://web.archive.org/web/20260402182302/https://www.sines.pt/pages/302",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "a Câmara Municipal de Sines adotou a utilização de plataformas eletrónicas de contratação",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://web.archive.org/web/20260402183843/https://www.sines.pt/pages/1512",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "O Município de Sines disponibiliza o seu novo Portal de Serviços Online",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://web.archive.org/web/20260201233235/https://www.sines.pt/pages/396?news_id=4863",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "O orçamento para 2026 tem o valor de 41 milhões e 467 mil euros",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://web.archive.org/web/20260429120555id_/https://www.sines.pt/cmsines/uploads/writer_file/document/6613/despacho_20251110___redistribuicao_de_pelouros.pdf",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "Despacho n.º 45435 / 2025 10/11/2025",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://web.archive.org/web/20241126034705id_/https://www.sines.pt/cmsines/uploads/document/file/4257/aviso_019_2009.pdf",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "Edifício Técnico da Câmara Municipal de Sines - Servi-",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://web.archive.org/web/20181112001308id_/https://www.sines.pt/uploads/document/file/7463/Listagem_de_d_vidas_a_fornecedores_a_31-12-2017.pdf",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "AQUASIS- Sistema de informação, S.A. 47 124,77 €",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://web.archive.org/web/20220124230705id_/https://www.sines.pt/cmsines/uploads/document/file/5373/N.__de_contratos_adjudicados_por_fornecedor_2015.pdf",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "Wire Maze - Sistemas de Informação, S.A 1 21.465,96 €",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://trinta.ai/compradores/municipio-de-sines-502563010",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "O Município de Sines (NIF 502563010) assinou 191 contratos públicos no valor de 8,9 M€ de janeiro a agosto de 2026",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "https://api.certspotter.com/v1/issuances?domain=sines.pt&include_subdomains=true&expand=dns_names",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "\"not_before\": \"2026-10-16T00:00:00Z\", \"not_after\": \"2027-05-02T23:59:59Z\"",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "url": "https://rdap.db.ripe.net/ip/195.23.140.168",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "\"handle\": \"195.23.140.0 - 195.23.140.255\", \"startAddress\": \"195.23.140.0\", \"endAddress\": \"195.23.140.255\", \"ipVersion\": \"v4\", \"name\": \"NOS\"",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "url": "https://rdap.db.ripe.net/ip/213.228.152.4",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "\"handle\": \"213.228.152.0 - 213.228.152.255\", \"startAddress\": \"213.228.152.0\", \"endAddress\": \"213.228.152.255\", \"ipVersion\": \"v4\", \"name\": \"NOWO\"",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "url": "https://rdap.db.ripe.net/ip/62.28.222.60",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "\"handle\": \"62.28.222.0 - 62.28.222.255\", \"startAddress\": \"62.28.222.0\", \"endAddress\": \"62.28.222.255\", \"ipVersion\": \"v4\", \"name\": \"PTPRIME-DC\"",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "url": "https://rdap.db.ripe.net/ip/193.126.238.122",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "\"handle\": \"193.126.238.0 - 193.126.238.255\", \"startAddress\": \"193.126.238.0\", \"endAddress\": \"193.126.238.255\", \"ipVersion\": \"v4\", \"name\": \"NOS\"",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "url": "https://rdap.db.ripe.net/ip/193.227.239.57",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "\"handle\": \"193.227.238.0 - 193.227.239.255\", \"startAddress\": \"193.227.238.0\", \"endAddress\": \"193.227.239.255\", \"ipVersion\": \"v4\", \"name\": \"PT-3GNTW\"",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "url": "https://stat.ripe.net/data/network-info/data.json?resource=195.23.140.168",
+      "title": "",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": 22,
+      "url": "https://internetdb.shodan.io/213.228.152.4",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "\"hostnames\": [\"est-213-228-152-4.netvisao.pt\", \"sines.pt\"]",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "url": "https://internetdb.shodan.io/213.228.152.6",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "\"hostnames\": [\"sines.pt\", \"est-213-228-152-6.netvisao.pt\"]",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "url": "https://internetdb.shodan.io/195.23.140.168",
+      "title": "",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": 25,
+      "url": "https://internetdb.shodan.io/193.227.239.57",
+      "title": "",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": 26,
+      "url": "https://www.shodan.io/host/213.228.191.205",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "Service label: Connectra Check Point Web Security httpd",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "url": "https://www.shodan.io/host/195.23.140.168",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "Hostnames include unrelated municipal/provider names: cim-ttm.pt, www.cm-rpena.pt, and 195-23-140-168.net.novis.pt.",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "url": "whois://whois.dns.pt/sines.pt",
+      "title": "DNS.PT WHOIS record queried 2026-12-06",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "Domain: sines.pt\nDomain Status: Registered\nCreation Date: 06/03/2006 14:20:28",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "url": "https://web.archive.org/web/20260402193036id_/https://www.sines.pt/cmsines/uploads/writer_file/document/6614/despacho_20251110___redistribuicao_de_pelouros.pdf",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "Despacho n.º 45435 / 2025 10/11/2025",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "url": "https://rdap.db.ripe.net/ip/213.228.191.205",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "\"handle\": \"213.228.191.0 - 213.228.191.255\", \"startAddress\": \"213.228.191.0\", \"endAddress\": \"213.228.191.255\", \"ipVersion\": \"v4\", \"name\": \"NOWO\"",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "url": "https://stat.ripe.net/data/network-info/data.json?resource=213.228.191.205",
+      "title": "",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": 32,
+      "url": "https://internetdb.shodan.io/213.228.191.205",
+      "title": "",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": 33,
+      "url": "https://api.certspotter.com/v1/issuances?domain=mun-sines.pt&include_subdomains=true&expand=dns_names",
+      "title": "",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": 34,
+      "url": "https://crt.sh/?q=%25.mun-sines.pt&output=json",
+      "title": "",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": 35,
+      "url": "https://github.com/search?q=mun-sines.pt&type=code",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "Query: `mun-sines.pt`\nResult count returned: 4",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "url": "https://github.com/search?q=%40mun-sines.pt&type=code",
+      "title": "",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "Query: `@mun-sines.pt`\nResult count returned: 3",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.sines.pt%2F%2A&output=json&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&collapse=urlkey&limit=1000",
+      "title": "",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": 38,
+      "url": "https://web.archive.org/cdx/search/cdx?url=sines.pt%2F%2A&output=json&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&collapse=urlkey&limit=1000",
+      "title": "",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": 39,
+      "url": "http://web.archive.org/cdx/search/cdx?url=sines.pt/*&output=json&filter=statuscode:200&fl=timestamp,original&collapse=digest&limit=20",
+      "title": "Wayback CDX result saved in recon/wayback.json (limit 20)",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "\"timestamp\",\n    \"original\"\n  ],\n  [\n    \"20070328014709\",",
+          "added": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "url": "https://web.archive.org/web/20210316043152id_/https://www.sines.pt/cmsines/uploads/writer_file/document/2147/councillor_helder_guerreiro.pdf",
+      "title": "Wayback archived councillor biography PDF, capture 2021-03-16",
+      "accessed": "2026-12-06",
+      "quotes": [
+        {
+          "text": "Mr. HÉLDER Alexandre Gil GUERREIRO\nCouncillor at Sines Municipal Council, Portugal\nTerm\n2017/2021\nElected by CDU (Communist and Green parties coalition)\nAreas of responsibility\nNo delegated or sub-delegated responsabilities.",
+          "added": "2026-12-06"
+        }
+      ]
+    }
+  ]
+}
