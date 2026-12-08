@@ -3,16 +3,38 @@
 \addcontentsline{toc}{chapter}{Anexo A --- Comandos e Dorks}
 
 Para garantir a reprodutibilidade, registam-se os comandos e as
-consultas utilizados.
+consultas utilizados. Data de execução: 2026-11-28 a 2026-12-06.
+Hashes SHA-256 dos ficheiros de output em \texttt{recon/manifest.txt}.
 
 \begin{lstlisting}
 whois sines.pt
 dig +short sines.pt A
 dig sines.pt MX
+dig NS sines.pt
+dig @185.136.96.88 servicosonline.sines.pt A
+dig @185.136.96.88 sig.sines.pt A
 subfinder -d sines.pt
 theHarvester -d sines.pt -b duckduckgo
+theHarvester -d sines.pt -b certspotter
+theHarvester -d sines.pt -b crtsh
+theHarvester -d sines.pt -b otx
+theHarvester -d sines.pt -b rapiddns
+theHarvester -d sines.pt -b sublist3r
+theHarvester -d sines.pt -b threatcrowd
+theHarvester -d sines.pt -b urlscan
+gau sines.pt
 curl -s "https://crt.sh/?q=%.sines.pt&output=json"
-curl -s "http://web.archive.org/cdx/search/cdx?url=sines.pt/*&output=json"
+curl -s "http://web.archive.org/cdx/search/cdx?url=sines.pt/*&output=json&limit=1000"
+curl -s "https://api.certspotter.com/v1/issuances?domain=sines.pt&include_subdomains=true&expand=dns_names"
+dig -x 195.23.140.168
+dig -x 213.228.152.6
+dig -x 213.228.152.4
+dig -x 213.228.191.205
+whois -h whois.ripe.net AS1897
+whois -h whois.ripe.net AS13156
+whois -h whois.arin.net AS8075
+gh search code "sines.pt" --owner "Câmara Municipal de Sines"
+dig @185.136.96.88 sines.pt ANY
 \end{lstlisting}
 
 Dorks Google/DDG utilizados:
@@ -23,16 +45,19 @@ site:sines.pt filetype:pdf
 site:linkedin.com/in "Câmara Municipal de Sines"
 site:base.gov.pt "Câmara Municipal de Sines" contrato
 site:web.archive.org "sines.pt"
+site:sines.pt inurl:/cmsines/
+site:sines.pt inurl:/assets/
+site:sines.pt inurl:wm-
 \end{lstlisting}
 
 Os resultados completos, organizados por pergunta, encontram-se em
-\url{amaro/findings.md}.
+\texttt{amaro/findings.md}.
 
 \chapter*{Anexo B --- WHOIS do domínio}\label{anexo-b-whois-do-domuxednio}
 \phantomsection
 \addcontentsline{toc}{chapter}{Anexo B --- WHOIS do domínio}
 
-recon/whois\_domain.txt:
+recon/whois\_domain.txt (contactos pessoais do DNS.PT redigidos):
 
 \begin{lstlisting}
 % IANA WHOIS server
@@ -49,24 +74,24 @@ address:      Lisboa 1050-095
 address:      Portugal
 
 contact:      administrative
-name:         Luisa Ribeiro Lopes
+name:         [REDACTED]
 organisation: Associação DNS.PT
 address:      Rua Eça de Queiroz, 29
 address:      Lisboa 1050-095
 address:      Portugal
 phone:        (+351) 211308200
 fax-no:       (+351) 211312720
-e-mail:       luisa@dns.pt
+e-mail:       [REDACTED]
 
 contact:      technical
-name:         Assis Guerreiro
+name:         [REDACTED]
 organisation: Associação DNS.PT
 address:      Rua Eça de Queiroz, 29
 address:      Lisboa 1050-095
 address:      Portugal
 phone:        (+351) 211308200
 fax-no:       (+351) 211312720
-e-mail:       assis.guerreiro@dns.pt
+e-mail:       [REDACTED]
 
 nserver:      A.DNS.PT 185.39.208.1 2a04:6d80:0:0:0:0:0:1
 nserver:      B.DNS.PT 194.0.25.23 2001:678:20:0:0:0:0:23
@@ -118,7 +143,7 @@ sines.pt IN DS  13 2 E9649B4D1F2B050760B20EC3B4AF40DACFD9AF1E61D321DF6EDA9652DC1
 \phantomsection
 \addcontentsline{toc}{chapter}{Anexo C --- Resolução DNS}
 
-recon/dns.txt:
+recon/dns.txt (token GlobalSign redigido):
 
 \begin{lstlisting}
 $ dig +short sines.pt A
@@ -136,7 +161,7 @@ $ dig sines.pt TXT +noall +answer
 
 ; <<>> DiG 9.10.6 <<>> sines.pt TXT +noall +answer
 ;; global options: +cmd
-sines.pt.       3600    IN  TXT "_globalsign-domain-verification=OseWdDZsnMD2JHqPdi3d9fJ6xEbimrfGOaLPu0o7R7"
+sines.pt.       3600    IN  TXT "_globalsign-domain-verification=[REDACTED]"
 \end{lstlisting}
 
 \chapter*{Anexo D --- WHOIS do endereço IP}\label{anexo-d-whois-do-endereuxe7o-ip}
@@ -530,13 +555,13 @@ recon/wayback.json:
 \addcontentsline{toc}{chapter}{Anexo H --- theHarvester e fontes passivas}
 
 Resultados das consultas passivas. Ficheiros sem dados sao apresentados
-vazios.
+vazios. Caminhos locais redigidos.
 
 harvester\_ddg.json:
 
 \begin{lstlisting}
 {
-  "cmd": "-d sines.pt -b duckduckgo -l 50 -f recon/harvester_ddg.html",
+  "cmd": "-d sines.pt -b duckduckgo -l 50 -f [REDACTED]",
   "hosts": [],
   "shodan": []
 }
@@ -546,7 +571,7 @@ h\_certspotter.json:
 
 \begin{lstlisting}
 {
-  "cmd": "-d sines.pt -b certspotter -l 50 -f recon/h_certspotter",
+  "cmd": "-d sines.pt -b certspotter -l 50 -f [REDACTED]",
   "hosts": [
     "*.sines.pt"
   ],
@@ -560,7 +585,7 @@ h\_crtsh.json:
 
 \begin{lstlisting}
 {
-  "cmd": "-d sines.pt -b crtsh -l 50 -f recon/h_crtsh",
+  "cmd": "-d sines.pt -b crtsh -l 50 -f [REDACTED]",
   "hosts": [],
   "shodan": []
 }
@@ -570,7 +595,7 @@ h\_otx.json:
 
 \begin{lstlisting}
 {
-  "cmd": "-d sines.pt -b otx -l 50 -f recon/h_otx",
+  "cmd": "-d sines.pt -b otx -l 50 -f [REDACTED]",
   "hosts": [],
   "shodan": []
 }
@@ -580,7 +605,7 @@ h\_rapiddns.json:
 
 \begin{lstlisting}
 {
-  "cmd": "-d sines.pt -b rapiddns -l 50 -f recon/h_rapiddns",
+  "cmd": "-d sines.pt -b rapiddns -l 50 -f [REDACTED]",
   "hosts": [
     "centrodeartes.sines.pt:193.126.238.122",
     "centrodeartes.sines.pt:195.23.140.168",
@@ -601,7 +626,7 @@ h\_sublist3r.json:
 
 \begin{lstlisting}
 {
-  "cmd": "-d sines.pt -b sublist3r -l 50 -f recon/h_sublist3r",
+  "cmd": "-d sines.pt -b sublist3r -l 50 -f [REDACTED]",
   "hosts": [],
   "shodan": []
 }
@@ -611,7 +636,7 @@ h\_threatcrowd.json:
 
 \begin{lstlisting}
 {
-  "cmd": "-d sines.pt -b threatcrowd -l 50 -f recon/h_threatcrowd",
+  "cmd": "-d sines.pt -b threatcrowd -l 50 -f [REDACTED]",
   "hosts": [],
   "shodan": []
 }
@@ -621,7 +646,7 @@ h\_urlscan.json:
 
 \begin{lstlisting}
 {
-  "cmd": "-d sines.pt -b urlscan -l 50 -f recon/h_urlscan",
+  "cmd": "-d sines.pt -b urlscan -l 50 -f [REDACTED]",
   "hosts": [],
   "shodan": []
 }
@@ -637,17 +662,23 @@ recon/gau.txt:
 \phantomsection
 \addcontentsline{toc}{chapter}{Anexo I --- Documentos PDF descarregados}
 
-Os documentos abaixo foram descarregados e lidos. Os ficheiros completos
-estão em \texttt{recon/}, \texttt{amaro/} e \texttt{gelson/} e não são
+Os documentos abaixo foram descarregados das capturas Wayback indicadas
+e lidos. Os ficheiros completos estão em \texttt{recon/} e não são
 incorporados por limite de tamanho. As notas de origem estão em
-\texttt{amaro/} e \texttt{gelson/}.
+\texttt{amaro/findings.md} e \texttt{gelson/findings.md}.
 
 \begin{lstlisting}
-Relat_rio_Anual_de_Avalia__o_de_2010_e_actualiza__o_do_plano_para_2011.pdf — 291757 bytes
-grandes_opcoes_do_plano_e_orcamento_2025_2029.pdf — 14393415 bytes
-gelson/TPDE-OSINT-SINES.docx — 24876 bytes
-gelson/TPDE-OSINT-SINES.pdf — 144128 bytes
+Relat_rio_Anual_de_Avalia__o_de_2010_e_actualiza__o_do_plano_para_2011.pdf (Wayback 20210316043152) — 291757 bytes
+grandes_opcoes_do_plano_e_orcamento_2025_2029.pdf (sines.pt id 12287) — 14393415 bytes
+grandes_opcoes_do_plano_e_orcamento_2026_2030.pdf (sines.pt id 12924) — [bytes]
+despacho_20251110___redistribuicao_de_pelouros.pdf (Wayback ID 6614 / sines.pt ID 6613) — [bytes]
+aviso_019_2009.pdf (Wayback 20241126034705) — [bytes]
+carta_desportiva_do_municipio_de_sines.pdf (sines.pt ID 6585) — [bytes]
+boletim_sineense_53.pdf (sines.pt ID 3511) — [bytes]
+councillor_helder_guerreiro.pdf (Wayback 20210316043152) — [bytes]
 \end{lstlisting}
+
+Manifest com hashes SHA-256 em \texttt{recon/manifest.txt}.
 
 \chapter*{Anexo J --- Evidência adicional de verificação}\label{anexo-j-eviduxeancia-adicional-de-verificauxe7uxe3o}
 \phantomsection

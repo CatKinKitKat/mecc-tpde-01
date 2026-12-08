@@ -43,17 +43,17 @@ Fonte
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Sede & Largo Ramos da Costa, 7520-159 Sines & \autocite{gov_pt_sines} \\
-Coordenadas & 37.9545722, -8.8641678 & \autocite{portal_autarquico} \\
-Telefone & 269 630 600 & \autocite{gov_pt_sines} \\
+Sede & Largo Ramos da Costa, 21-A, 7520-159 Sines & \autocite{wayback_contact_2026,sines_pelouros_763} \\\\
+Coordenadas & 37.9545722, -8.8641678 & \autocite{portal_autarquico} \\\\
+Telefone & 269 630 600 & \autocite{gov_pt_sines} \\\\
 Correio & \url{info@mun-sines.pt} (gov.pt); \url{geral@mun-sines.pt}
-(captura arquivada) & \autocite{gov_pt_sines,wayback_contact_2026} \\
-Portal & \url{www.sines.pt} & \autocite{sines_pt} \\
+(captura arquivada) & \autocite{gov_pt_sines,wayback_contact_2026} \\\\
+Portal & \url{www.sines.pt} & \autocite{sines_pt} \\\\
 NIPC/NIF & 502 563 010 (indicado por TRINTA; confirmação primária
-pendente) & \autocite{trinta_contratos_2026} \\
+pendente) & \autocite{trinta_contratos_2026} \\\\
 Balcão & Referência a atendimento em Porto Covo; morada e funcionamento
 atuais não confirmados & captura arquivada
-\autocite{wayback_contact_2026} \\
+\autocite{wayback_contact_2026} \\\\
 \end{longtable}
 
 \subsection{Instalações e equipamentos municipais com morada
@@ -95,7 +95,7 @@ Observações / Fonte
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Paços do Concelho / Balcão Único de Sines & Largo Ramos da Costa, 21-A, 7520-159 Sines & Sines & Sede municipal; compra do edifício em 1914 \autocite{gov_pt_sines,sines_pt} \\\\
+Paços do Concelho / Balcão Único de Sines & Largo Ramos da Costa, 21-A, 7520-159 Sines & Sines & Sede municipal; compra do edifício em 1914 \autocite{wayback_contact_2026,sines_pelouros_763} \\\\
 Centro de Artes de Sines & Rua Cândido dos Reis, 7520-177 Sines & Sines & Biblioteca e Arquivo Municipal num só edifício \autocite{sines_pt} \\\\
 Mercado Municipal de Sines & Avenida General Humberto Delgado, 7520 Sines & Sines & Equipamento municipal; sem número de porta \autocite{sines_pt} \\\\
 Piscina Municipal Carlos Manafaia & Rua Raul Solnado, n.º 2, 7520-313 Sines & Sines & Equipamento municipal \autocite{sines_pt} \\\\
@@ -104,6 +104,11 @@ Edifício Técnico de São Marcos & Rua Nossa Senhora dos Remédios, Sines (sem 
 Pavilhão dos Desportos de Sines & Estrada da Costa do Norte, 7520 Sines & Sines & Junto ao Mercado Municipal; distinto do Multiusos \autocite{sines_pavilhao_desportos} \\\\
 Museu de Sines / Casa de Vasco da Gama & Castelo de Sines, Largo Poeta Bocage, 7520 Sines & Sines & \autocite{sines_museu} \\\\
 Parque Desportivo João Martins / Campos de Ténis & Rua Pedro Álvares Cabral, Sines & Sines & Propriedade municipal confirmada \autocite{sines_parque_desportivo} \\\\
+Edifício DOMSU (ZIL 2) & Rua Nossa Senhora dos Remédios, Sines & Sines & Listado na agenda municipal 2026-11-07 \autocite{wayback_contact_2026} \\\\
+Cemitério de Sines & Não especificado & Sines & Listado na agenda municipal 2026-11-07 \autocite{wayback_contact_2026} \\
+Cemitério de Porto Covo & Não especificado & Porto Covo & Listado na agenda municipal 2026-11-07 \autocite{wayback_contact_2026} \\
+Posto de Turismo de Sines & Não especificado & Sines & Listado na agenda municipal 2026-11-07 \autocite{wayback_contact_2026} \\
+Posto de Turismo de Porto Covo & Não especificado & Porto Covo & Listado na agenda municipal 2026-11-07 \autocite{wayback_contact_2026} \\
 Mercado Municipal de Porto Covo & Estrada Municipal 554, Porto Covo & Porto Covo & Equipamento municipal; sem número de porta \autocite{sines_pt} \\\\
 Pavilhão Multiusos de Porto Covo & Rua da Teimosa, Porto Covo & Porto Covo & Câmara = proprietária; Junta = gestora \autocite{sines_pavilhao_multiusos_portocovo,carta_desportiva_sines} \\\\
 Espaço Sénior de Porto Covo & Estrada Municipal 554, n.º 5, 7520-437 Porto Covo & Porto Covo & Antiga Escola Básica \autocite{sines_espaco_senior_portocovo} \\\\
@@ -180,12 +185,16 @@ Anexo J \\
 Os outputs DNS de 2026-11-28 associavam \texttt{sines.pt} a
 \texttt{195.23.140.168} e, nessa mesma data,
 \texttt{servicosonline.sines.pt}/\texttt{sig.sines.pt} a
-\texttt{213.228.152.6}/\texttt{.4} (Anexo J). RDAP/RIPE e índices de
-terceiros identificam operadores/blocos, mas não provam que a Câmara
-controla cada serviço, que o alojamento é dedicado ou que estes
-mapeamentos continuam atuais. Shodan lista hostnames alheios em
-\texttt{195.23.140.168} \autocite{shodan_shared_ip}, pelo que tecnologia
-observada nesse IP não deve ser atribuída a Sines.
+\texttt{213.228.152.6}/\texttt{.4} (Anexo J). As consultas dirigidas a
+\texttt{185.136.96.88} resolveram apenas \texttt{servicosonline.sines.pt}
+e \texttt{sig.sines.pt}; esse IP corresponde a
+\texttt{dns3.cloudns.net} (identificado via \texttt{dig NS sines.pt} +
+WHOIS RIPE). RDAP/RIPE e índices de terceiros identificam
+operadores/blocos, mas não provam que a Câmara controla cada serviço,
+que o alojamento é dedicado ou que estes mapeamentos continuam atuais.
+Shodan lista hostnames alheios em \texttt{195.23.140.168}
+\autocite{shodan_shared_ip}, pelo que tecnologia observada nesse IP não
+deve ser atribuída a Sines.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
@@ -271,7 +280,13 @@ RDAP/WHOIS snapshot; não prova serviço municipal \\
 O output do backend RapidDNS (Anexo H) associa alguns endereços a
 subdomínios \texttt{centrodeartes.sines.pt} e
 \texttt{tasquinhas.sines.pt}; não foi preservado histórico DNS datado
-que associe esses endereços ao domínio raiz \texttt{sines.pt}.
+que associe esses endereços ao domínio raiz \texttt{sines.pt}. O endereço
+\texttt{64:ff9b::c317:8ca8} é a síntese DNS64 (NAT64) de
+\texttt{195.23.140.168}, gerada pelo resolver IPv6 local durante a
+coleta; isso indica que o theHarvester resolveu os nomes localmente.
+Os IPs podem então ser respostas atuais, não apenas histórico, e
+constitui mais uma interação DNS. Por isso, substitui-se
+\emph{histórico} por \emph{observado}.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
@@ -281,34 +296,32 @@ que associe esses endereços ao domínio raiz \texttt{sines.pt}.
 confirmar}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Endereço histórico
+Endereço observado
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Atribuição
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Estado
-\end{minipage} \\
+\end{minipage} \\\\
 \midrule\noalign{}
 \endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Endereço histórico
+Endereço observado
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Atribuição
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Estado
-\end{minipage} \\
+\end{minipage} \\\\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\url{193.227.239.57} & RDAP atual: PT-3GNTW & associação a Sines não
-demonstrada \\
 \url{62.28.222.60} & RDAP atual: PTPRIME-DC & RapidDNS relaciona-o com
-subdomínios, não prova histórico do domínio raiz \\
+subdomínios, não prova histórico do domínio raiz \\\\
 \url{193.126.238.122} & RDAP atual: NOS & RapidDNS relaciona-o com
-subdomínios, não prova histórico do domínio raiz \\
+subdomínios, não prova histórico do domínio raiz \\\\
 \url{195.23.140.168} & RDAP: NOS & associação em snapshot DNS; hostnames
-partilhados em Shodan \\
+partilhados em Shodan \\\\
 \end{longtable}
 
 Para além dos registos principais, a recolha passiva revelou os
@@ -317,38 +330,102 @@ seguintes indicadores complementares:
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Subdomínios (\texttt{subfinder}):} 17 nomes identificados
-  (Anexo E). Exemplos: \url{www.sines.pt},
-  \url{servicosonline.sines.pt}, \url{sig.sines.pt},
-  \texttt{biblioteca}, \texttt{arquivo}, \texttt{centrodeartes}.
-\item
-  \textbf{Certificados (\texttt{crt.sh}):} o artefacto guardado tem 16
-  linhas, 9 números de série únicos e 3 nomes; não são 16 certificados
+  \textbf{Certificados (crt.sh):} o artefacto guardado tem 16 linhas, 9
+  números de série únicos e 3 nomes; não são 16 certificados
   distintos \autocite{crtsh}. CertSpotter devolveu uma emissão válida
   até 2027-05-02 \autocite{certspotter_sines}; CT não prova serviço ou
   vulnerabilidade.
+
+  \textbf{Linha temporal do wildcard GlobalSign:} renovações anuais em
+  outubro desde 2020 ($\sim$397 dias). O artefacto crt.sh ``consultado a
+  28 de novembro'' acaba em 2025-10-07; a consulta CertSpotter de 6
+  dezembro deu 502. O \texttt{informa.sines.pt} teve 3 certificados
+  Let's Encrypt em 2021, o último até 2022-03-15. A próxima renovação
+  prevista para outubro de 2027; a partir de 15/03/2027 o máximo desce
+  para 100 dias (CA/B Forum), pelo que se recomenda automatização.
+
+  \textbf{Subdomínios (subfinder):} 17 nomes identificados (Anexo E).
+  Tabela de correlação:
+  \begin{longtable}[]{@{}llll@{}}
+  \toprule
+  Nome & Fonte & IP & Notas \\
+  \midrule
+  \texttt{www.sines.pt} & Oficial, CT, RapidDNS, subfinder & 195.23.140.168 & Apex \\
+  \texttt{servicosonline.sines.pt} & Oficial, CT, RapidDNS, subfinder & 213.228.152.6 & Portal autenticação \\
+  \texttt{sig.sines.pt} (SinesGeo) & Oficial, CT, RapidDNS, subfinder & 213.228.152.4 & Portal SIG \\
+  \texttt{biblioteca} & subfinder & -- & Possível instância teste \\
+  \texttt{arquivo} & subfinder & -- & Possível instância teste \\
+  \texttt{centrodeartes} & subfinder, RapidDNS & 193.126.238.122 & Possível instância teste \\
+  \texttt{informa} & CT, subfinder & -- & Let's Encrypt 2021 \\
+  \texttt{nautical} & subfinder & -- & Desconhecido \\
+  \texttt{tasquinhas} & RapidDNS, subfinder & 195.23.140.168 & Desconhecido \\
+  \bottomrule
+  \end{longtable}
+  Marcar \texttt{arquivo1b}, \texttt{arquivoq}, \texttt{centrodeartes5}
+  como possíveis instâncias de teste (inferência).
 \item
   \textbf{Shodan (lead):} o índice registou \texttt{213.228.191.205:443}
   como Check Point/HTTP 403 e certificado ``FW-CMS VPN Certificate''; o
-  IP pertence a uma alocação NOWO. Não há prova de propriedade
-  municipal, funcionamento atual, vulnerabilidade ou má configuração
+  IP pertence a uma alocação NOWO. O campo O do certificado é
+  \texttt{CHKPT-MGMT.mun-sines.pt\ldots}, ligando diretamente a
+  \texttt{mun-sines.pt}; o CN é ``FW-CMS VPN Certificate''. Validade:
+  2026-07-28 a 2027-07-29. O SAN inclui um IP RFC1918 (fuga de
+  informação, lead). O RDAP da NOWO classifica o bloco como ``Business
+  Ethernet Customers Fixed IPs''. Não há prova de propriedade municipal,
+  funcionamento atual, vulnerabilidade ou má configuração
   \autocite{shodan_cms_vpn_lead}.
 \item
   \textbf{Etiquetas CVE no InternetDB (leads para laboratório, não
   vulnerabilidades confirmadas):} o snapshot de 2026-12-06 para
-  \texttt{213.228.152.4} contém o CPE Apache HTTP Server 2.4.46 e as
-  etiquetas CVE-2021-40438 e CVE-2023-25690
-  \autocite{shodan_internetdb_213_228_152_4}. O bloco pertence à NOWO;
-  não se confirmou que o serviço/configuração pertença à Câmara ou que a
-  versão continue presente.
+  \texttt{213.228.152.4} contém o CPE Apache HTTP Server 2.4.46 e 206
+  etiquetas CVE automáticas inferidas por versão (incluindo CVE-2021-40438
+  e CVE-2023-25690) \autocite{shodan_internetdb_213_228_152_4}. Também
+  lista OpenSSL 1.1.1i, Jetty 9.4.52, mod\_wsgi 4.7.1, Python 3.9, Ext JS,
+  JRE e as portas 443 e 8443. O bloco pertence à NOWO; não se confirmou
+  que o serviço/configuração pertença à Câmara ou que a versão continue
+  presente. Das 206 etiquetas, escolheram-se duas (CVE-2021-40438 e
+  CVE-2023-25690) por serem reproduzíveis em laboratório controlado.
 \item
-  \textbf{Servidores DNS:} DNS.PT lista quatro nameservers ClouDNS; os
-  IPv4 associados não constam da resposta WHOIS preservada e não foram
-  validados nesta auditoria.
-\item
-  \textbf{Serviços externos:} o snapshot DNS de 2026-11-28 apontava para
-  um MX Microsoft EOP. Pesquisas limitadas não encontraram AnyConnect,
-  Citrix ou hashes de favicon; isso não prova inexistência.
+  \textbf{SinesGeo:} a página \texttt{pages/1544} (captura
+  20250407192817) descreve o portal SinesGeo desenvolvido internamente
+  com stack open source, acessível em \texttt{sig.sines.pt}. Com a
+  associação DNS (\texttt{sig.sines.pt} $\to$ 213.228.152.4, NOWO AS13156)
+  e a página oficial, a atribuição melhora para ``associação DNS e página
+  oficial, controlo do alojamento por confirmar'' \autocite{sines_geo}.
+
+  \textbf{servicosonline.sines.pt:} a página \texttt{pages/1512} (captura
+  2026-04-02) descreve registo, ``Área do/a Munícipe'' (pedidos,
+  faturação, processos de obras), validação de assinatura digital e custo
+  elegível de 116.315,37\,€ (98.868,06\,€ FSE, 85\,\%). O InternetDB
+  mostra 213.228.152.6 na porta 443 com Windows. A autenticação está
+  documentada na página; a hipótese de clonagem do portal deve usar estes
+  factos. Cuidado com ``se continuar ativo'': ainda não houve HTTP, mas o
+  DNS resolve \autocite{servicos_online_page}.
+
+  \textbf{cm-sines.pt:} a DGAL lista \texttt{www.cm-sines.pt} como sítio
+  oficial, e o ANOGOV usa \texttt{/cm-sines/}. A página \texttt{pages/763}
+  dá coordenadas 37.954828, -8.864539 ($\sim$43\,m da DGAL). Não é apenas
+  hipótese descartada: faltam WHOIS DNS.PT, CT e Wayback de
+  \texttt{cm-sines.pt} \autocite{portal_autarquico}.
+
+  \subsection{Segurança de Email e DNS}\label{segurancauxe7uxe3o-de-email-e-dns}
+
+  O cenário principal de ameaça é \emph{phishing}/\emph{BEC}, mas não
+  foram observados registos SPF, DMARC nem DKIM no apex \texttt{sines.pt}.
+  O registo TXT de \texttt{sines.pt} contém apenas o token GlobalSign
+  (\texttt{\_globalsign-domain-verification=...}), sem política SPF. A
+  ausência de resposta MX no snapshot não prova ausência de receção de
+  correio, devido ao fallback para o registo A (RFC 5321). O WHOIS de
+  \texttt{mun-sines.pt} não foi consultado (CT vazio nos artefactos). O DS
+  do .pt (DNSSEC) não foi interpretado. Faltam registos CAA e SOA, o
+  WHOIS do AS1897 (NOS) e o mapeamento 52.101.x$\to$AS8075 (Microsoft
+  EOP). A expiração de \texttt{sines.pt} a 03/03/2027 também não é
+  mencionada noutra secção.
+
+  Estes registos seriam recolhidos em modo semi-passivo e classificados
+  na tabela de interação do Resumo Executivo (passivo: WHOIS, CT, Shodan;
+  semi-passivo: DNS ao resolver público; direto: \texttt{dig
+  @185.136.96.88}).
 \end{itemize}
 
 \textbf{Relevância das etiquetas:} CVE-2021-40438 afeta Apache HTTP
@@ -359,6 +436,15 @@ versões até 2.4.55 apenas em determinadas configurações de
 \autocite{cve_2023_25690}. O CPE e as etiquetas de um índice de
 terceiros não demonstram módulos ativos, pré-requisitos, vulnerabilidade
 ou atribuição municipal.
+
+\textbf{Histórico tecnológico (hipótese):} a amostra CDX de 1000 linhas
+mostra três fases. Até 2008: HTML estático. 2008--2015: caminhos
+SharePoint (\texttt{/\_layouts}, \texttt{/\_vti\_bin}). Desde 2016: CMS
+com \texttt{/assets/} com hash, \texttt{/cmsines/},
+\texttt{wm-smile} e \texttt{wm-citizen}. O InternetDB do
+\texttt{195.23.140.168} (nginx, Rails, cm-penafiel.pt) e o Shodan
+reforçam a hipótese de plataforma partilhada. A ligação
+\texttt{wm-} e Wire Maze é indício fraco.
 
 \textbf{Proposta para a componente seguinte:} reproduzir ambos em VMs
 numa rede interna isolada no Proxmox, com Apache 2.4.46 e uma origem
@@ -538,21 +624,21 @@ Estado / Fonte
 \bottomrule\noalign{}
 \endlastfoot
 Orçamento 2026 & 41,467 M€ (≈ 41,5 M€) & notícia municipal arquivada
-\autocite{wayback_budget_news_2026} \\
+\autocite{wayback_budget_news_2026} \\\\
 Contratos & 191 contratos, 8,9 M€, jan--ago 2026 & agregado secundário
 TRINTA; não validado em registos individuais
-\autocite{trinta_contratos_2026} \\
-Projetos & Portugal 2020 e PRR & verificado \autocite{projetos_sines} \\
+\autocite{trinta_contratos_2026} \\\\
+Projetos & Portugal 2020 e PRR & verificado \autocite{projetos_sines} \\\\
 Contratação municipal & página arquivada descreve contratação
 eletrónica; concurso balnear 2024 não revalidado &
-\autocite{contratacao} \\
-DGAL & lista CIMAL, AMAGRA e entidade empresarial municipal & não prova
-fornecedores de TI ou acesso a sistemas \autocite{portal_autarquico} \\
-Mapa de Pessoal 2026 & 636 postos, 564 preenchidos, 72 vagos & claim não
-verificado; fonte não obtida \\
-Fornecedores TI & Aquasis, Visualforma, SECTOR ZERO, Wire Maze;
-55.832,41 € & soma/contratos 2026 não suportados pelos PDFs
-históricos \\
+\autocite{contratacao} \\\\
+DGAL & lista CIMAL, AMAGRA e Municípia -- Empresa de Cartografia e
+Sistemas de Informação, E.M., S.A. & não prova fornecedores de TI ou
+acesso a sistemas \autocite{portal_autarquico} \\\\
+Mapa de Pessoal 2026 & claim não verificado; fonte não obtida &
+\autocite{despacho_pessoal} \\\\
+Fornecedores TI & claim não verificado; documentos de 2015/2017 não
+provam contratos de 2026 nem acesso a sistemas & \autocite{despacho_pessoal} \\\\
 \end{longtable}
 
 As páginas arquivadas listam categorias de projetos PRR/Portugal 2020,
@@ -561,3 +647,11 @@ só uma rede atual de fornecedores com acesso à infraestrutura
 \autocite{projetos_sines,contratacao,portal_autarquico}. O Mapa de
 Pessoal 2026 e a soma alegada de quatro fornecedores TI permanecem não
 verificados; documentos de 2015/2017 não provam contratos de 2026.
+
+A plataforma ANOGOV (anogov.com/cm-sines) sustenta o cenário de fraude
+a fornecedores. O Portugal 2030 e o PRR incluem projetos como o Radar
+Social e a Igreja de N.\textsuperscript{a} S.\textsuperscript{ra} das
+Salvas. A notícia do orçamento (aprovado a 18/12/2025) indica ~8,5 M€
+abaixo de 2025, com Alentejo 2030 via CIMAL. Os dados TRINTA mostram
+62,3\,\% de ajustes diretos contra 42,0\,\% nacional, e os maiores
+adjudicatários (Decoverdi, Águas de Santo André, Valorsines, EDP).

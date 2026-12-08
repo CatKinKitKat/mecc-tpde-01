@@ -1,0 +1,37 @@
+\frametitle{4.1 Mitigação e Deteção}
+\protect\phantomsection\label{mitigauxe7uxe3o-e-deteuxe7uxe3o}
+\textbf{Plano de mitigação:}
+
+\begin{itemize}
+\tightlist
+\item
+  Rever a publicação de documentos com nomes, divisões e contactos
+  internos.
+\item
+  Uniformizar registos DNS e definir política de remoção de conteúdos
+  obsoletos.
+\item
+  Implementar SPF, DMARC, DKIM no \texttt{sines.pt}; CAA, DNSSEC.
+\item
+  Formação direcionada contra \emph{phishing} e fraude de fornecedores
+  (\emph{BEC}).
+\item
+  Reduzir exposição nominal de decisores (pelouro tecnologia).
+\end{itemize}
+
+\textbf{Mecanismos de deteção:}
+
+\begin{itemize}
+\tightlist
+\item
+  Alertas automáticos de transparência de certificados (\texttt{crt.sh})
+  e novos subdomínios.
+\item
+  Monitorização de domínios semelhantes (\emph{typosquatting}) face a
+  \texttt{sines.pt} e \texttt{mun-sines.pt}.
+\item
+  Registo e correlação de acessos anómalos no portal
+  \url{servicosonline.sines.pt}.
+\item
+  Monitorização de certificados VPN (SAN RFC1918, campo O).
+\end{itemize}

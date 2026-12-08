@@ -69,7 +69,23 @@ autorizadas na infraestrutura pública, recomenda-se implementar:
 A auditoria distinguiu registos públicos, capturas históricas, outputs
 DNS diretos e leads de índices terceiros. Não foram executados scans nem
 testes de exploração, mas as consultas DNS guardadas impedem afirmar que
-não houve qualquer tráfego direto. Antes da submissão final, claims não
-verificados (ExifTool, Mapa de Pessoal 2026, ocupação atual de
-instalações e fornecedores TI) devem ser confirmados com fontes
-primárias ou removidos.
+não houve qualquer tráfego direto. Claims não verificados (ExifTool,
+Mapa de Pessoal 2026, ocupação atual de instalações e fornecedores TI)
+permanecem como limitações documentadas.
+
+\subsection{Âmbito, Ética e Divulgação Responsável}\label{auxe2mbito-uxe9tica-e-divulgauxe7uxe3o-responsauxe1vel}
+
+O trabalho foi executado exclusivamente em modo passivo e semi-passivo,
+sem autorização da Câmara Municipal de Sines. Não houve interação com
+serviços autenticados, nem tentativas de exploração. Leads sensíveis
+foram identificados: resultados de índice GitHub (caminhos tipo lista de
+utilizadores), IP interno RFC1918 no SAN do certificado VPN, banners
+antigos em Shodan. Estes dados são tratados como leads, não como
+vulnerabilidades confirmadas.
+
+Canal de divulgação responsável: CNCS (Centro Nacional de Cibersegurança)
+ou equipa de segurança da autarquia, caso exista. A distribuição deste
+relatório deve ser restrita aos intervenientes académicos; a minimização
+de dados pessoais (nomes de vereadores, contactos) foi aplicada onde
+possível. O despacho de afetação de pessoal e o mapa de pessoal não
+foram obtidos e não integram a base de achados.

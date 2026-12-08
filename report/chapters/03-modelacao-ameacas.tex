@@ -4,88 +4,48 @@ agentes e vetores diretamente sustentados por evidência pública.
 
 \section{Ativos Críticos}\label{ativos-cruxedticos}
 
-Os ativos mais sensíveis identificados dividem-se entre a infraestrutura
-digital de atendimento ao cidadão e a documentação administrativa que
-sustenta a credibilidade de ataques de engenharia social.
+Os ativos reais da organização dividem-se entre a infraestrutura digital
+de atendimento ao cidadão, a identidade organizacional e a documentação
+administrativa que sustenta a credibilidade de ataques de engenharia
+social. O gov.pt e o Portal Autárquico são portais de terceiros, não
+ativos da Câmara.
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
-\caption{Ativos críticos}\tabularnewline
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Ativo
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Evidência
-\end{minipage} \\
-\midrule\noalign{}
-\endfirsthead
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Ativo
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Evidência
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-\url{sines.pt}, portal institucional & \autocite{sines_pt} \\
+\begin{longtable}[]{@{}ll@{}}
+\toprule
+Ativo & Evidência \\
+\midrule
+\texttt{sines.pt}, portal institucional & \autocite{sines_pt} \\
 \texttt{servicosonline.sines.pt} & Referido em página municipal
-arquivada; estado atual não verificado
-\autocite{servicos_online_page} \\
-gov.pt e Portal Autárquico &
-\autocite{gov_pt_sines,portal_autarquico} \\
-Despacho de pelouros arquivado; mapa de pessoal não verificado &
-\autocite{despacho_pelouros_2025} \\
+arquivada; estado atual não verificado \autocite{servicos_online_page} \\
+Tenant Microsoft 365 (MX EOP) & Snapshot DNS 2026-11-28 \autocite{wayback_contact_2026} \\
+Zona DNS na ClouDNS & NS \texttt{dns3-8.cloudns.net} \autocite{sines_pt} \\
+Certificado wildcard GlobalSign & CT \autocite{crtsh} \\
+VPN Check Point (213.228.191.205) & Shodan \autocite{shodan_cms_vpn_lead} \\
+SinesGeo (\texttt{sig.sines.pt}) & \autocite{sines_geo} \\
+Conta ANOGOV & \texttt{anogov.com/cm-sines} \\
+Domínio \texttt{sines.pt} (expira 03/03/2027) & WHOIS DNS.PT \\
+Documentação nominal (despacho pelouros) & \autocite{despacho_pelouros_2025} \\
 Dados orçamentais & \autocite{gop_2025_2029,wayback_budget_news_2026} \\
+\bottomrule
 \end{longtable}
 
 \section{Ameaças e Agentes}\label{ameauxe7as-e-agentes}
 
-Um cenário hipotético é um ator de engenharia social ou fraude por
-correio eletrónico (\emph{Business Email Compromise}) que use informação
-pública para construir pretextos. Não há evidência neste trabalho de
-incidentes, contas comprometidas ou probabilidade mensurada.
+A classificação inclui probabilidade e impacto baseados na evidência
+passiva. Não há evidência de incidentes, contas comprometidas ou
+probabilidade mensurada.
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
-\caption{Ameaças e agentes}\tabularnewline
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Ameaça
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Vetor
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Evidência
-\end{minipage} \\
-\midrule\noalign{}
-\endfirsthead
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Ameaça
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Vetor
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Evidência
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Phishing dirigido (hipótese) & nomes públicos em despacho histórico +
-endereços gerais publicados; padrão individual não validado &
-\autocite{despacho_pelouros_2025,gov_pt_sines} \\
-Falsificação de fornecedores (hipótese) & estatística secundária e
-avisos públicos; nenhum incidente observado &
-\autocite{trinta_contratos_2026,contratacao} \\
-Falsificação de mensagens internas (hipótese) & snapshot DNS de
-2026-11-28 mostra domínios distintos e MX EOP; sem teste de email &
-Anexo J \\
-Reconstrução de páginas & capturas históricas Wayback &
-\autocite{wayback} \\
+\begin{longtable}[]{@{}lllll@{}}
+\toprule
+Ameaça & Agente & Prob. & Impacto & Evidência \\
+\midrule
+Phishing dirigido (BEC) & Criminoso oportunista & Média & Alto & Nomes em despacho histórico + emails gerais; padrão individual não validado \autocite{despacho_pelouros_2025,gov_pt_sines} \\
+Falsificação de fornecedores (BEC) & Criminoso oportunista & Média & Alto & Estatística secundária e avisos públicos; nenhum incidente observado \autocite{trinta_contratos_2026,contratacao} \\
+Ransomware & Grupo organizado & Baixa & Crítico & Exposição de VPN (Check Point), certificados, tenant M365; sem evidência de acesso \autocite{shodan_cms_vpn_lead,crtsh} \\
+Hacktivismo & Ativista político & Baixa & Médio & Contexto estratégico de Sines (ZIL, porto, energia); verificar com fontes \autocite{projetos_sines} \\
+Clonagem de portal & Criminoso oportunista & Média & Alto & Conteúdo histórico em servicosonline; operação/autenticação atuais não verificadas \autocite{servicos_online_page} \\
+Reconhecimento ativo & Ator persistente & Média & Médio & Subdomínios, certificados, IPs expostos; superfície mapeada \\
+\bottomrule
 \end{longtable}
 
 \section{Superfície de Ataque}\label{superfuxedcie-de-ataque}
@@ -95,60 +55,38 @@ observados limitam-se a:
 
 \begin{itemize}
 \tightlist
-\item
-  Portal institucional e uma referência arquivada a serviços online;
-  disponibilidade e funções autenticadas atuais não verificadas
-  \autocite{servicos_online_page}.
-\item
-  Nomes de subdomínios presentes nos artefactos recolhidos;
-  acessibilidade atual não verificada.
-\item
-  PDFs históricos disponíveis no arquivo consultado, incluindo nomes e
-  dados contratuais; isso não prova exposição nos serviços atuais.
+\item Portal institucional e referência arquivada a serviços online;
+disponibilidade e funções autenticadas atuais não verificadas
+\autocite{servicos_online_page}.
+\item Nomes de subdomínios presentes nos artefactos recolhidos;
+acessibilidade atual não verificada.
+\item PDFs históricos disponíveis no arquivo consultado, incluindo nomes
+e dados contratuais; isso não prova exposição nos serviços atuais.
+\item Zona DNS (\texttt{sines.pt}) com nameservers ClouDNS, wildcard
+GlobalSign, expiração 03/03/2027.
+\item Certificado VPN com SAN RFC1918 e campo O ligado a
+\texttt{mun-sines.pt}.
+\item Tenant Microsoft 365 (MX EOP) e zona DNS delegada.
 \end{itemize}
 
 \section{Vetores de Ataque}\label{vetores-de-ataque}
 
-Os vetores prioritários combinam a informação organizacional exposta com
-a existência de portais de acesso público.
+Os vetores prioritários combinam a informação organizacional exposta
+com a existência de portais de acesso público, classificados por
+probabilidade e impacto:
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
-\caption{Vetores de ataque}\tabularnewline
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Vetor
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Justificação
-\end{minipage} \\
-\midrule\noalign{}
-\endfirsthead
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Vetor
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Justificação
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Engenharia social (hipótese) & informação pública; mapa de pessoal não
-verificado \autocite{despacho_pelouros_2025} \\
-Abuso de contratação (hipótese) & avisos públicos e estatística
-secundária; nenhum incidente observado
-\autocite{contratacao,trinta_contratos_2026} \\
-Clonagem do portal (hipótese) & conteúdo histórico pode servir de
-referência; serviço e recolha de credenciais atuais não verificados
-\autocite{servicos_online_page} \\
-CVE-2021-40438 (lead) & Etiqueta Shodan + CPE Apache 2.4.46;
-pré-requisitos \texttt{mod\_proxy} não observados; laboratório apenas,
-não confirmado em Sines
-\autocite{shodan_internetdb_213_228_152_4,cve_2021_40438} \\
-CVE-2023-25690 (lead) & Etiqueta Shodan + CPE Apache 2.4.46; regras
-proxy/rewrite não observadas; laboratório apenas, não confirmado em
-Sines \autocite{shodan_internetdb_213_228_152_4,cve_2023_25690} \\
-Campanhas dirigidas a vereadores (hipótese) & pelouros publicados em
-despacho histórico \autocite{despacho_pelouros_2025} \\
+\begin{longtable}[]{@{}lllll@{}}
+\toprule
+Vetor & Justificação & Prob. & Impacto & Mitigação ligada a achado \\
+\midrule
+Engenharia social (phishing/BEC) & Informação pública; mapa de pessoal não verificado & Média & Alto & SPF/DMARC/DKIM, MFA, formação \autocite{despacho_pelouros_2025} \\
+Fraude a fornecedores (BEC) & Avisos públicos e estatística secundária; fornecedores/acessos não validados & Média & Alto & Verificação de faturas, ANOGOV \autocite{contratacao,trinta_contratos_2026} \\
+Clonagem do portal & Serviços online arquivados; autenticação documentada; operação atual não verificada & Média & Alto & Monitorização de typosquatting, certificado \autocite{servicos_online_page} \\
+Exploração VPN (Check Point) & IP interno no SAN do certificado; firmware/config não observados & Baixa & Crítico & Segmentação, MFA, monitorização \autocite{shodan_cms_vpn_lead} \\
+Ransomware via tenant M365 & MX EOP, sem DMARC observado & Baixa & Crítico & DMARC, MFA, backup \autocite{wayback_contact_2026} \\
+Hacktivismo (desfiguração) & Contexto Sines (energia, porto) & Baixa & Médio & WAF, monitorização de integridade \autocite{projetos_sines} \\
+CVE-2021-40438 (lead) & Etiqueta Shodan + CPE Apache 2.4.46; pré-requisitos \texttt{mod\_proxy} não observados; laboratório apenas \autocite{shodan_internetdb_213_228_152_4,cve_2021_40438} \\
+CVE-2023-25690 (lead) & Etiqueta Shodan + CPE Apache 2.4.46; regras proxy/rewrite não observadas; laboratório apenas \autocite{shodan_internetdb_213_228_152_4,cve_2023_25690} \\
+Campanhas dirigidas a decisores & Pelouros publicados em despacho histórico (incl. tecnologia) & Média & Alto & Redução de exposição nominal \autocite{despacho_pelouros_2025} \\
+\bottomrule
 \end{longtable}

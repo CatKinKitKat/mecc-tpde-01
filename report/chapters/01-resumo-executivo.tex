@@ -1,13 +1,17 @@
 Este relatório documenta a fase de recolha de informação
 (\emph{Intelligence Gathering}) da metodologia PTES aplicada à Câmara
-Municipal de Sines. Não foram executados scans nem exploração; contudo,
-os artefactos do grupo incluem consultas DNS a nomes-alvo, incluindo
-consultas dirigidas a \texttt{185.136.96.88}. Por isso, não se afirma
-ausência total de tráfego direto no projeto. \texttt{sines.pt} é o
-domínio institucional indicado pelas fontes consultadas e
-\texttt{mun-sines.pt} aparece em endereços públicos e num snapshot DNS
-de correio; a evidência específica para descartar \texttt{cm-sines.pt}
-não foi preservada.
+Municipal de Sines. A metodologia distinguiu três classes de
+interação com artefactos: \textbf{passiva} (Wayback Machine, RIPE/WHOIS,
+Certificate Transparency, índices Shodan/Censys), \textbf{semi-passiva}
+(consultas DNS ao resolver público do grupo, descarga de documentos
+públicos em sines.pt) e \textbf{direta} (consultas DNS dirigidas a
+\texttt{185.136.96.88}, identificado como \texttt{dns3.cloudns.net} via
+\texttt{dig NS sines.pt} + WHOIS). Não se afirma ausência total de
+tráfego direto no projeto; apenas a componente semi-passiva e direta
+geraram tráfego. \texttt{sines.pt} é o domínio institucional indicado
+pelas fontes consultadas e \texttt{mun-sines.pt} aparece em endereços
+públicos e num snapshot DNS de correio; a evidência específica para
+descartar \texttt{cm-sines.pt} não foi preservada.
 
 A autarquia apresenta uma presença digital consolidada, assente no
 portal institucional \autocite{sines_pt}, numa página municipal
