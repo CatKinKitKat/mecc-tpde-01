@@ -1,0 +1,763 @@
+\chapter*{Anexo A --- Comandos e Dorks}\label{anexo-a-comandos-e-dorks}
+\phantomsection
+\addcontentsline{toc}{chapter}{Anexo A --- Comandos e Dorks}
+
+Para garantir a reprodutibilidade, registam-se os comandos e as
+consultas utilizados.
+
+\begin{lstlisting}
+whois sines.pt
+dig +short sines.pt A
+dig sines.pt MX
+subfinder -d sines.pt
+theHarvester -d sines.pt -b duckduckgo
+curl -s "https://crt.sh/?q=%.sines.pt&output=json"
+curl -s "http://web.archive.org/cdx/search/cdx?url=sines.pt/*&output=json"
+\end{lstlisting}
+
+Dorks Google/DDG utilizados:
+
+\begin{lstlisting}
+site:sines.pt filetype:pdf
+"@mun-sines.pt"
+site:linkedin.com/in "Câmara Municipal de Sines"
+site:base.gov.pt "Câmara Municipal de Sines" contrato
+site:web.archive.org "sines.pt"
+\end{lstlisting}
+
+Os resultados completos, organizados por pergunta, encontram-se em
+\url{amaro/findings.md}.
+
+\chapter*{Anexo B --- WHOIS do domínio}\label{anexo-b-whois-do-domuxednio}
+\phantomsection
+\addcontentsline{toc}{chapter}{Anexo B --- WHOIS do domínio}
+
+recon/whois\_domain.txt:
+
+\begin{lstlisting}
+% IANA WHOIS server
+% for more information on IANA, visit http://www.iana.org
+% This query returned 1 object
+
+refer:        whois.dns.pt
+
+domain:       PT
+
+organisation: Associação DNS.PT
+address:      Rua Eça de Queiroz, 29
+address:      Lisboa 1050-095
+address:      Portugal
+
+contact:      administrative
+name:         Luisa Ribeiro Lopes
+organisation: Associação DNS.PT
+address:      Rua Eça de Queiroz, 29
+address:      Lisboa 1050-095
+address:      Portugal
+phone:        (+351) 211308200
+fax-no:       (+351) 211312720
+e-mail:       luisa@dns.pt
+
+contact:      technical
+name:         Assis Guerreiro
+organisation: Associação DNS.PT
+address:      Rua Eça de Queiroz, 29
+address:      Lisboa 1050-095
+address:      Portugal
+phone:        (+351) 211308200
+fax-no:       (+351) 211312720
+e-mail:       assis.guerreiro@dns.pt
+
+nserver:      A.DNS.PT 185.39.208.1 2a04:6d80:0:0:0:0:0:1
+nserver:      B.DNS.PT 194.0.25.23 2001:678:20:0:0:0:0:23
+nserver:      C.DNS.PT 2001:500:14:6105:ad:0:0:1 204.61.216.105
+nserver:      D.DNS.PT 185.39.210.1 2a04:6d82:0:0:0:0:0:1
+nserver:      E.DNS.PT 193.136.192.64 2001:690:a00:4001:0:0:0:64
+nserver:      G.DNS.PT 193.136.2.226 2001:690:a80:4001:0:0:0:100
+nserver:      H.DNS.PT 194.146.106.138 2001:67c:1010:35:0:0:0:53
+nserver:      NS.DNS.BR 200.160.0.5 2001:12ff:0:a20:0:0:0:5
+nserver:      NS2.NIC.FR 192.93.0.4 2001:660:3005:1:0:0:1:2
+ds-rdata:     40155 13 2 b0ed28b7255e9880e7ce4665b75ae7271f7837899057f0d4b897ece2eb1eb494
+
+whois:        whois.dns.pt
+
+status:       ACTIVE
+remarks:      Registration information: http://www.dns.pt/
+
+created:      1988-06-30
+changed:      2023-08-02
+source:       IANA
+
+# whois.dns.pt
+
+Domain: sines.pt
+Domain Status: Registered
+Creation Date: 06/03/2006 14:20:28
+Expiration Date: 03/03/2027 23:59:28
+Owner Name: Municipio de Sines
+Owner Address: Largo Ramos Costa
+Owner Locality: Sines
+Owner ZipCode: 7520-159
+Owner Locality ZipCode: Sines
+Owner Country Code: PT
+Admin Name: Municipio de Sines
+Admin Address: Largo Ramos Costa
+Admin Locality: Sines
+Admin ZipCode: 7520-159
+Admin Locality ZipCode: Sines
+Admin Country Code: PT
+
+Name Server: dns3.cloudns.net | IPv4:  and IPv6:
+Name Server: dns4.cloudns.net | IPv4:  and IPv6:
+Name Server: dns7.cloudns.net | IPv4:  and IPv6:
+Name Server: dns8.cloudns.net | IPv4:  and IPv6:
+sines.pt IN DS  13 2 E9649B4D1F2B050760B20EC3B4AF40DACFD9AF1E61D321DF6EDA9652DC1194BA
+\end{lstlisting}
+
+\chapter*{Anexo C --- Resolução DNS}\label{anexo-c-resoluuxe7uxe3o-dns}
+\phantomsection
+\addcontentsline{toc}{chapter}{Anexo C --- Resolução DNS}
+
+recon/dns.txt:
+
+\begin{lstlisting}
+$ dig +short sines.pt A
+195.23.140.168
+$ dig +short sines.pt NS
+dns3.cloudns.net.
+dns8.cloudns.net.
+dns7.cloudns.net.
+dns4.cloudns.net.
+$ dig sines.pt MX +noall +answer
+
+; <<>> DiG 9.10.6 <<>> sines.pt MX +noall +answer
+;; global options: +cmd
+$ dig sines.pt TXT +noall +answer
+
+; <<>> DiG 9.10.6 <<>> sines.pt TXT +noall +answer
+;; global options: +cmd
+sines.pt.       3600    IN  TXT "_globalsign-domain-verification=OseWdDZsnMD2JHqPdi3d9fJ6xEbimrfGOaLPu0o7R7"
+\end{lstlisting}
+
+\chapter*{Anexo D --- WHOIS do endereço IP}\label{anexo-d-whois-do-endereuxe7o-ip}
+\phantomsection
+\addcontentsline{toc}{chapter}{Anexo D --- WHOIS do endereço IP}
+
+recon/whois\_ip.txt:
+
+\begin{lstlisting}
+% IANA WHOIS server
+% for more information on IANA, visit http://www.iana.org
+% This query returned 1 object
+
+refer:        whois.ripe.net
+
+inetnum:      195.0.0.0 - 195.255.255.255
+organisation: RIPE NCC
+status:       ALLOCATED
+
+whois:        whois.ripe.net
+
+changed:      1993-05
+source:       IANA
+
+# whois.ripe.net
+
+inetnum:        195.23.140.0 - 195.23.140.255
+netname:        NOS
+descr:          NOS COMUNICACOES S.A.
+country:        PT
+admin-c:        NOSA2-RIPE
+tech-c:         NOST1-RIPE
+status:         ASSIGNED PA
+remarks:        INFRA-AW
+mnt-by:         AS2860-MNT
+created:        2002-09-02T12:44:37Z
+last-modified:  2024-10-15T15:56:37Z
+source:         RIPE
+
+role:           NOS COMUNICACOES Admin Contact
+address:        Rua Ator Antonio Silva, 9
+address:        Campo Grande
+address:        1600-404 Lisboa
+address:        PORTUGAL
+org:            ORG-TPS1-RIPE
+tech-c:         NOST1-RIPE
+nic-hdl:        NOSA2-RIPE
+abuse-mailbox:  abuse@nos.pt
+mnt-by:         AS2860-MNT
+created:        2014-10-07T14:39:50Z
+last-modified:  2024-10-14T15:06:31Z
+source:         RIPE # Filtered
+
+role:           NOS COMUNICACOES Tech Contact
+address:        Rua Ator Antonio Silva, 9
+address:        Campo Grande
+address:        1600-404 Lisboa
+address:        PORTUGAL
+org:            ORG-TPS1-RIPE
+admin-c:        NOSA2-RIPE
+nic-hdl:        NOST1-RIPE
+abuse-mailbox:  abuse@nos.pt
+mnt-by:         AS2860-MNT
+created:        2014-10-07T14:43:17Z
+last-modified:  2024-10-14T15:07:29Z
+source:         RIPE # Filtered
+
+% Information related to '195.23.0.0/16AS1897'
+
+route:          195.23.0.0/16
+descr:          NOS COMUNICACOES S.A.
+origin:         AS1897
+mnt-by:         AS2860-MNT
+created:        2024-01-08T12:14:41Z
+last-modified:  2024-01-08T12:14:41Z
+source:         RIPE
+
+% This query was served by the RIPE Database Query Service version 1.124.2 (DEXTER)
+\end{lstlisting}
+
+\chapter*{Anexo E --- Subdomínios (subfinder)}\label{anexo-e-subdomuxednios-subfinder}
+\phantomsection
+\addcontentsline{toc}{chapter}{Anexo E --- Subdomínios (subfinder)}
+
+recon/subfinder.txt:
+
+\begin{lstlisting}
+centrodeartes5.sines.pt
+arquivo1b.sines.pt
+arquivo.sines.pt
+sig.sines.pt
+informa.sines.pt
+arquivoq.sines.pt
+www.centrodeartes.sines.pt
+www.servicosonline.sines.pt
+www.sines.pt
+www.tasquinhas.sines.pt
+www.informa.sines.pt
+tasquinhas.sines.pt
+centrodeartes.sines.pt
+nautical.sines.pt
+servicosonline.sines.pt
+biblioteca.sines.pt
+www.arquivo.sines.pt
+\end{lstlisting}
+
+\chapter*{Anexo F --- Transparência de certificados (crt.sh)}\label{anexo-f-transparuxeancia-de-certificados-crt.sh}
+\phantomsection
+\addcontentsline{toc}{chapter}{Anexo F --- Transparência de certificados (crt.sh)}
+
+recon/crtsh.json:
+
+\begin{lstlisting}
+[
+  {
+    "issuer_ca_id": 412165,
+    "issuer_name": "C=BE, O=GlobalSign nv-sa, CN=GlobalSign GCC R6 AlphaSSL CA 2025",
+    "common_name": "*.sines.pt",
+    "name_value": "*.sines.pt\nsines.pt",
+    "id": 21550150786,
+    "not_before": "2025-10-07T15:28:06",
+    "not_after": "2026-11-08T15:28:05",
+    "serial_number": "65ddcd01c8d6f4be9e1869ef",
+    "result_count": 3
+  },
+  {
+    "issuer_ca_id": 272222,
+    "issuer_name": "C=BE, O=GlobalSign nv-sa, CN=GlobalSign GCC R6 AlphaSSL CA 2023",
+    "common_name": "*.sines.pt",
+    "name_value": "*.sines.pt\nsines.pt",
+    "id": 14984410393,
+    "not_before": "2024-10-18T09:25:33",
+    "not_after": "2025-11-19T09:25:32",
+    "serial_number": "78994d9126fd5cc391f5d647",
+    "result_count": 3
+  },
+  {
+    "issuer_ca_id": 272222,
+    "issuer_name": "C=BE, O=GlobalSign nv-sa, CN=GlobalSign GCC R6 AlphaSSL CA 2023",
+    "common_name": "*.sines.pt",
+    "name_value": "*.sines.pt\nsines.pt",
+    "id": 21550227178,
+    "not_before": "2024-10-18T09:25:33",
+    "not_after": "2025-11-19T09:25:32",
+    "serial_number": "78994d9126fd5cc391f5d647",
+    "result_count": 3
+  },
+  {
+    "issuer_ca_id": 250892,
+    "issuer_name": "C=BE, O=GlobalSign nv-sa, CN=AlphaSSL CA - SHA256 - G4",
+    "common_name": "*.sines.pt",
+    "name_value": "*.sines.pt\nsines.pt",
+    "id": 10820279957,
+    "not_before": "2023-10-18T08:49:16",
+    "not_after": "2024-11-18T08:49:15",
+    "serial_number": "48ca83135e829f4eabd008f0",
+    "result_count": 3
+  },
+  {
+    "issuer_ca_id": 250892,
+    "issuer_name": "C=BE, O=GlobalSign nv-sa, CN=AlphaSSL CA - SHA256 - G4",
+    "common_name": "*.sines.pt",
+    "name_value": "*.sines.pt\nsines.pt",
+    "id": 14959902175,
+    "not_before": "2023-10-18T08:49:16",
+    "not_after": "2024-11-18T08:49:15",
+    "serial_number": "48ca83135e829f4eabd008f0",
+    "result_count": 3
+  },
+  {
+    "issuer_ca_id": 1479,
+    "issuer_name": "C=BE, O=GlobalSign nv-sa, CN=AlphaSSL CA - SHA256 - G2",
+    "common_name": "*.sines.pt",
+    "name_value": "*.sines.pt\nsines.pt",
+    "id": 10811267546,
+    "not_before": "2022-10-04T08:54:11",
+    "not_after": "2023-11-05T08:54:10",
+    "serial_number": "0a4f5484a7d95e4d290c3dc9",
+    "result_count": 3
+  },
+  {
+    "issuer_ca_id": 1479,
+    "issuer_name": "C=BE, O=GlobalSign nv-sa, CN=AlphaSSL CA - SHA256 - G2",
+    "common_name": "*.sines.pt",
+    "name_value": "*.sines.pt\nsines.pt",
+    "id": 7678330401,
+    "not_before": "2022-10-04T08:54:11",
+    "not_after": "2023-11-05T08:54:10",
+    "serial_number": "0a4f5484a7d95e4d290c3dc9",
+    "result_count": 3
+  },
+  {
+    "issuer_ca_id": 183267,
+    "issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+    "common_name": "informa.sines.pt",
+    "name_value": "informa.sines.pt",
+    "id": 5805270757,
+    "not_before": "2021-12-15T05:36:23",
+    "not_after": "2022-03-15T05:36:22",
+    "serial_number": "03f2ae7ec04a31790146c33eade057383e69",
+    "result_count": 2
+  },
+  {
+    "issuer_ca_id": 183267,
+    "issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+    "common_name": "informa.sines.pt",
+    "name_value": "informa.sines.pt",
+    "id": 5798708524,
+    "not_before": "2021-12-15T05:36:23",
+    "not_after": "2022-03-15T05:36:22",
+    "serial_number": "03f2ae7ec04a31790146c33eade057383e69",
+    "result_count": 2
+  },
+  {
+    "issuer_ca_id": 1479,
+    "issuer_name": "C=BE, O=GlobalSign nv-sa, CN=AlphaSSL CA - SHA256 - G2",
+    "common_name": "*.sines.pt",
+    "name_value": "*.sines.pt\nsines.pt",
+    "id": 5194581566,
+    "not_before": "2021-09-10T17:03:36",
+    "not_after": "2022-10-12T17:03:36",
+    "serial_number": "0e086ee88438f5b70af5e49d",
+    "result_count": 3
+  },
+  {
+    "issuer_ca_id": 183267,
+    "issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+    "common_name": "informa.sines.pt",
+    "name_value": "informa.sines.pt",
+    "id": 4848154314,
+    "not_before": "2021-07-11T15:37:57",
+    "not_after": "2021-10-09T15:37:56",
+    "serial_number": "0440a7a8e621a317819243790e152583669e",
+    "result_count": 2
+  },
+  {
+    "issuer_ca_id": 183267,
+    "issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+    "common_name": "informa.sines.pt",
+    "name_value": "informa.sines.pt",
+    "id": 4848154357,
+    "not_before": "2021-07-11T15:37:57",
+    "not_after": "2021-10-09T15:37:56",
+    "serial_number": "0440a7a8e621a317819243790e152583669e",
+    "result_count": 2
+  },
+  {
+    "issuer_ca_id": 183267,
+    "issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+    "common_name": "informa.sines.pt",
+    "name_value": "informa.sines.pt",
+    "id": 4513555514,
+    "not_before": "2021-05-12T13:42:45",
+    "not_after": "2021-08-10T13:42:45",
+    "serial_number": "047416012a5cffa71e5bafe11bf77a6088d8",
+    "result_count": 2
+  },
+  {
+    "issuer_ca_id": 183267,
+    "issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+    "common_name": "informa.sines.pt",
+    "name_value": "informa.sines.pt",
+    "id": 4513558360,
+    "not_before": "2021-05-12T13:42:45",
+    "not_after": "2021-08-10T13:42:45",
+    "serial_number": "047416012a5cffa71e5bafe11bf77a6088d8",
+    "result_count": 2
+  },
+  {
+    "issuer_ca_id": 1479,
+    "issuer_name": "C=BE, O=GlobalSign nv-sa, CN=AlphaSSL CA - SHA256 - G2",
+    "common_name": "*.sines.pt",
+    "name_value": "*.sines.pt\nsines.pt",
+    "id": 3329988548,
+    "not_before": "2020-08-31T11:36:44",
+    "not_after": "2021-10-02T11:36:44",
+    "serial_number": "60271635b2b2b500fc3c6782",
+    "result_count": 3
+  },
+  {
+    "issuer_ca_id": 1479,
+    "issuer_name": "C=BE, O=GlobalSign nv-sa, CN=AlphaSSL CA - SHA256 - G2",
+    "common_name": "*.sines.pt",
+    "name_value": "*.sines.pt\nsines.pt",
+    "id": 3315330589,
+    "not_before": "2020-08-31T11:36:44",
+    "not_after": "2021-10-02T11:36:44",
+    "serial_number": "60271635b2b2b500fc3c6782",
+    "result_count": 3
+  }
+]
+\end{lstlisting}
+
+\chapter*{Anexo G --- Histórico web (Wayback CDX)}\label{anexo-g-histuxf3rico-web-wayback-cdx}
+\phantomsection
+\addcontentsline{toc}{chapter}{Anexo G --- Histórico web (Wayback CDX)}
+
+recon/wayback.json:
+
+\begin{lstlisting}
+[
+  [
+    "timestamp",
+    "original"
+  ],
+  [
+    "20070328014709",
+    "http://www.sines.pt:80/"
+  ],
+  [
+    "20080219093506",
+    "http://www.sines.pt/"
+  ],
+  [
+    "20080314160653",
+    "http://www.sines.pt/"
+  ],
+  [
+    "20151219042404",
+    "http://www.sines.pt/"
+  ],
+  [
+    "20160110152125",
+    "http://sines.pt/"
+  ],
+  [
+    "20160114023851",
+    "http://www.sines.pt:80/"
+  ],
+  [
+    "20160209195846",
+    "http://sines.pt/"
+  ],
+  [
+    "20160211052216",
+    "http://www.sines.pt/"
+  ],
+  [
+    "20160221150244",
+    "http://www.sines.pt/"
+  ],
+  [
+    "20160303233318",
+    "http://www.sines.pt/"
+  ],
+  [
+    "20160307115418",
+    "http://sines.pt:80/"
+  ],
+  [
+    "20160311063630",
+    "http://sines.pt/"
+  ],
+  [
+    "20160320141110",
+    "http://www.sines.pt/"
+  ],
+  [
+    "20160330211504",
+    "http://www.sines.pt/"
+  ],
+  [
+    "20160423203347",
+    "http://www.sines.pt:80/"
+  ],
+  [
+    "20160522104433",
+    "http://www.sines.pt"
+  ],
+  [
+    "20160524183737",
+    "http://www.sines.pt:80/"
+  ],
+  [
+    "20160605023256",
+    "http://sines.pt/"
+  ],
+  [
+    "20160606203821",
+    "http://www.sines.pt/"
+  ],
+  [
+    "20160625122443",
+    "http://www.sines.pt:80/"
+  ]
+]
+\end{lstlisting}
+
+\chapter*{Anexo H --- theHarvester e fontes passivas}\label{anexo-h-theharvester-e-fontes-passivas}
+\phantomsection
+\addcontentsline{toc}{chapter}{Anexo H --- theHarvester e fontes passivas}
+
+Resultados das consultas passivas. Ficheiros sem dados sao apresentados
+vazios.
+
+harvester\_ddg.json:
+
+\begin{lstlisting}
+{
+  "cmd": "-d sines.pt -b duckduckgo -l 50 -f recon/harvester_ddg.html",
+  "hosts": [],
+  "shodan": []
+}
+\end{lstlisting}
+
+h\_certspotter.json:
+
+\begin{lstlisting}
+{
+  "cmd": "-d sines.pt -b certspotter -l 50 -f recon/h_certspotter",
+  "hosts": [
+    "*.sines.pt"
+  ],
+  "shodan": []
+}
+\end{lstlisting}
+
+Ficheiro \texttt{h\_certspotter\_stdout.txt} não disponível.
+
+h\_crtsh.json:
+
+\begin{lstlisting}
+{
+  "cmd": "-d sines.pt -b crtsh -l 50 -f recon/h_crtsh",
+  "hosts": [],
+  "shodan": []
+}
+\end{lstlisting}
+
+h\_otx.json:
+
+\begin{lstlisting}
+{
+  "cmd": "-d sines.pt -b otx -l 50 -f recon/h_otx",
+  "hosts": [],
+  "shodan": []
+}
+\end{lstlisting}
+
+h\_rapiddns.json:
+
+\begin{lstlisting}
+{
+  "cmd": "-d sines.pt -b rapiddns -l 50 -f recon/h_rapiddns",
+  "hosts": [
+    "centrodeartes.sines.pt:193.126.238.122",
+    "centrodeartes.sines.pt:195.23.140.168",
+    "centrodeartes.sines.pt:62.28.222.60",
+    "centrodeartes.sines.pt:64:ff9b::c317:8ca8",
+    "tasquinhas.sines.pt:193.126.238.122",
+    "tasquinhas.sines.pt:195.23.140.168",
+    "tasquinhas.sines.pt:62.28.222.60",
+    "tasquinhas.sines.pt:64:ff9b::c317:8ca8"
+  ],
+  "shodan": []
+}
+\end{lstlisting}
+
+Ficheiro \texttt{h\_rapiddns\_stdout.txt} não disponível.
+
+h\_sublist3r.json:
+
+\begin{lstlisting}
+{
+  "cmd": "-d sines.pt -b sublist3r -l 50 -f recon/h_sublist3r",
+  "hosts": [],
+  "shodan": []
+}
+\end{lstlisting}
+
+h\_threatcrowd.json:
+
+\begin{lstlisting}
+{
+  "cmd": "-d sines.pt -b threatcrowd -l 50 -f recon/h_threatcrowd",
+  "hosts": [],
+  "shodan": []
+}
+\end{lstlisting}
+
+h\_urlscan.json:
+
+\begin{lstlisting}
+{
+  "cmd": "-d sines.pt -b urlscan -l 50 -f recon/h_urlscan",
+  "hosts": [],
+  "shodan": []
+}
+\end{lstlisting}
+
+recon/gau.txt:
+
+\begin{lstlisting}
+
+\end{lstlisting}
+
+\chapter*{Anexo I --- Documentos PDF descarregados}\label{anexo-i-documentos-pdf-descarregados}
+\phantomsection
+\addcontentsline{toc}{chapter}{Anexo I --- Documentos PDF descarregados}
+
+Os documentos abaixo foram descarregados e lidos. Os ficheiros completos
+estão em \texttt{recon/}, \texttt{amaro/} e \texttt{gelson/} e não são
+incorporados por limite de tamanho. As notas de origem estão em
+\texttt{amaro/} e \texttt{gelson/}.
+
+\begin{lstlisting}
+Relat_rio_Anual_de_Avalia__o_de_2010_e_actualiza__o_do_plano_para_2011.pdf — 291757 bytes
+grandes_opcoes_do_plano_e_orcamento_2025_2029.pdf — 14393415 bytes
+gelson/TPDE-OSINT-SINES.docx — 24876 bytes
+gelson/TPDE-OSINT-SINES.pdf — 144128 bytes
+\end{lstlisting}
+
+\chapter*{Anexo J --- Evidência adicional de verificação}\label{anexo-j-eviduxeancia-adicional-de-verificauxe7uxe3o}
+\phantomsection
+\addcontentsline{toc}{chapter}{Anexo J --- Evidência adicional de verificação}
+
+Capturas obtidas na auditoria; os ficheiros integrais estão em
+\texttt{recon/} e não são incorporados por limite de tamanho.
+
+\section*{Resolução e correio}\label{resoluuxe7uxe3o-e-correio}
+\phantomsection
+\addcontentsline{toc}{section}{Resolução e correio}
+
+\texttt{recon/dns\_extra.txt}:
+
+\begin{lstlisting}
+$ dig +short -x 195.23.140.168
+195-23-140-168.net.novis.pt.
+$ dig +short -x 213.228.152.6
+est-213-228-152-6.netvisao.pt.
+$ dig +short -x 213.228.152.4
+est-213-228-152-4.netvisao.pt.
+$ dig +short @185.136.96.88 servicosonline.sines.pt A
+213.228.152.6
+$ dig +short @185.136.96.88 sig.sines.pt A
+213.228.152.4
+$ dig +short mun-sines.pt MX
+10 munsines-pt0i.mail.protection.outlook.com.
+$ dig +short munsines-pt0i.mail.protection.outlook.com A
+52.101.68.25
+52.101.103.137
+52.101.91.162
+52.101.185.24
+$ dig +short munsines-pt0i.mail.protection.outlook.com AAAA
+2a01:111:f403:ca3c::a
+2a01:111:f403:ca09::a
+2a01:111:f403:c967::c
+2a01:111:f403:ca48::e
+\end{lstlisting}
+
+\section*{Sistemas autónomos}\label{sistemas-autuxf3nomos}
+\phantomsection
+\addcontentsline{toc}{section}{Sistemas autónomos}
+
+\texttt{recon/asns.txt}:
+
+\begin{lstlisting}
+--- whois -h whois.ripe.net AS2860
+descr:          RIPE NCC ASN block
+mnt-by:         RIPE-NCC-HM-MNT
+as-name:        NOS_COMUNICACOES
+mnt-by:         RIPE-NCC-END-MNT
+mnt-by:         AS2860-MNT
+org-name:       NOS COMUNICACOES, S.A.
+country:        PT
+mnt-by:         RIPE-NCC-HM-MNT
+--- whois -h whois.ripe.net AS13156
+descr:          RIPE NCC ASN block
+mnt-by:         RIPE-NCC-HM-MNT
+as-name:        AS13156
+descr:          Palmela
+mnt-by:         RIPE-NCC-END-MNT
+mnt-by:         AS13156-MNT
+org-name:       NOWO COMMUNICATIONS, S.A.
+country:        PT
+--- ARIN AS8075
+ASNumber:       8068 - 8075
+ASName:         MICROSOFT-CORP-MSN-AS-BLOCK
+OrgName:        Microsoft Corporation
+Country:        US
+\end{lstlisting}
+
+\section*{Fontes web cruzadas}\label{fontes-web-cruzadas}
+\phantomsection
+\addcontentsline{toc}{section}{Fontes web cruzadas}
+
+\texttt{recon/web\_evidence.txt}:
+
+\begin{lstlisting}
+# Public-source excerpts retained from earlier reconciliation (2026-11-28); not re-queried in this review
+
+SinesGeo
+  https://www.sines.pt/pages/1544
+  "A Câmara Municipal de Sines disponibiliza o portal SinesGeo, acessível na seguinte ligação: https://sig.sines.pt"
+
+Despacho de pelouros, 10/11/2025
+  https://web.archive.org/web/20260402193036id_/https://www.sines.pt/cmsines/uploads/writer_file/document/6614/despacho_20251110___redistribuicao_de_pelouros.pdf
+  "Despacho n.º 45435 / 2025 | 10/11/2025 | Redistribuição de Pelouros"
+  Presidente: Álvaro dos Santos Beijinha
+  Vereadora: Fernanda Maria da Silva Duarte
+  Vereadora: Ana Isabel Dias Correia
+  SHA-256 matches archived ID 6613 PDF retained under recon/wayback_dispatch_45435_2025.pdf
+
+Orcamento 2026
+  https://www.sines.pt/cmsines/uploads/document/file/12924/grandes_opcoes_do_plano_e_orcamento_2026_2030.pdf
+  "A previsão da receita para 2026 cifra-se em 41,5 milhões de euros."
+  Noticia oficial: "O orçamento para 2026 tem o valor de 41 milhões e 467 mil euros"
+
+Contratos publicos Jan-Ago 2026
+  https://trinta.ai/compradores/municipio-de-sines-502563010
+  "O Município de Sines (NIF 502563010) assinou 191 contratos públicos no valor de 8,9 M€ de janeiro a agosto de 2026, segundo o registo do Portal BASE."
+  "Dados: Portal BASE (IMPIC), edição de 5 de outubro de 2026"
+
+Projetos PRR / Portugal 2020
+  https://www.sines.pt/pages/362
+  Seccoes: "Projetos PRR - Programa de Recuperação e Resiliência" e "Projetos cofinanciados / PORTUGAL 2020"
+
+Rota RIPE 195.23.0.0/16
+  route: 195.23.0.0/16
+  descr: NOS COMUNICACOES S.A.
+  origin: AS1897
+  mnt-by: AS2860-MNT
+  (AS2860 e o maintainer; AS1897 e o origin da rota)
+\end{lstlisting}

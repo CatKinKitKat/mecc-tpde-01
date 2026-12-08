@@ -1,0 +1,67 @@
+Este relatório documenta a fase de recolha de informação
+(\emph{Intelligence Gathering}) da metodologia PTES aplicada à Câmara
+Municipal de Sines. Não foram executados scans nem exploração; contudo,
+os artefactos do grupo incluem consultas DNS a nomes-alvo, incluindo
+consultas dirigidas a \texttt{185.136.96.88}. Por isso, não se afirma
+ausência total de tráfego direto no projeto. \texttt{sines.pt} é o
+domínio institucional indicado pelas fontes consultadas e
+\texttt{mun-sines.pt} aparece em endereços públicos e num snapshot DNS
+de correio; a evidência específica para descartar \texttt{cm-sines.pt}
+não foi preservada.
+
+A autarquia apresenta uma presença digital consolidada, assente no
+portal institucional \autocite{sines_pt}, numa página municipal
+arquivada que referencia serviços online \autocite{servicos_online_page}
+e na ficha oficial do portal gov.pt \autocite{gov_pt_sines}. A captura
+histórica não confirma a disponibilidade atual do portal nem as
+respetivas funções autenticadas. A tabela seguinte sintetiza o âmbito,
+os resultados verificados e os elementos que permanecem pendentes de
+validação documental.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\caption{Resumo executivo}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Item
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resultado
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Item
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resultado
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Alvo & Câmara Municipal de Sines \\
+Domínios & \texttt{sines.pt}, \texttt{mun-sines.pt},
+\texttt{servicosonline.sines.pt}, \texttt{sig.sines.pt} \\
+Método & PTES, Intelligence Gathering; fontes públicas e snapshots DNS
+registados; sem scans nem exploração \\
+Sem scan ativo & Nmap, Nessus, Nikto, dirbuster e bruteforce não
+executados \\
+Evidência preservada & snapshots DNS, 17 nomes no output
+\texttt{subfinder}, despacho de pelouros arquivado, notícia municipal do
+orçamento 2026 \\
+Limites principais & DNS é histórico/directo; TRINTA é agregador
+secundário; ownership de serviços e estatísticas primárias não
+estabelecidos \\
+Leads técnicos & Shodan associa Apache 2.4.46 a duas etiquetas CVE;
+atribuição/configuração não confirmadas \\
+Não verificado & ExifTool (6 PDFs), Mapa de Pessoal 2026, soma de
+fornecedores TI, ocupação atual de instalações \\
+\end{longtable}
+
+Do ponto de vista de risco, este trabalho não observou falhas técnicas
+nem incidentes. O mapa de pessoal citado não foi obtido nesta auditoria;
+o despacho de pelouros e documentos de planeamento são evidência
+histórica, e os endereços públicos \texttt{@mun-sines.pt} não bastam
+para validar um padrão de correio dos colaboradores. \emph{Phishing} e
+fraude são cenários hipotéticos, não resultados observados.

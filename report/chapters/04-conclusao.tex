@@ -1,0 +1,75 @@
+\section{Plano de Mitigação e
+Remediação}\label{plano-de-mitigauxe7uxe3o-e-remediauxe7uxe3o}
+
+As medidas recomendadas focam-se na redução da exposição documental
+desnecessária, na higiene de DNS e na monitorização contínua da
+superfície externa.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Plano de mitigação e remediação}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Ação
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Alvo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidência
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Ação
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Alvo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidência
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Rever publicação de nomes/contactos & documentação nominal; claim de
+mapa de pessoal não verificado & \autocite{despacho_pelouros_2025} \\
+Uniformizar DNS & alinhamento entre registos e nameservers & Anexos
+B/C/J \\
+Monitorizar certificados e subdomínios & zona \texttt{sines.pt} &
+\autocite{crtsh} \\
+Definir política para páginas antigas & arquivo histórico e conteúdos
+obsoletos & \autocite{wayback} \\
+Rever publicações de estrutura/pelouros & reduzir contexto público para
+engenharia social; mapa de pessoal não verificado &
+\autocite{despacho_pelouros_2025} \\
+\end{longtable}
+
+\section{Mecanismos de Deteção}\label{mecanismos-de-deteuxe7uxe3o}
+
+Para detetar precocemente tentativas de abuso da marca ou alterações não
+autorizadas na infraestrutura pública, recomenda-se implementar:
+
+\begin{itemize}
+\tightlist
+\item
+  Alertas automáticos para emissão de novos certificados e surgimento de
+  subdomínios em \texttt{sines.pt} \autocite{crtsh}.
+\item
+  Monitorização periódica de domínios semelhantes (\emph{typosquatting})
+  face a \texttt{sines.pt} e \texttt{mun-sines.pt}.
+\item
+  Se o portal de serviços continuar ativo, registar e correlacionar
+  tentativas de acesso anómalas; atividade atual não verificada
+  \autocite{servicos_online_page}.
+\end{itemize}
+
+\section{Considerações Finais}\label{considerauxe7uxf5es-finais}
+
+A auditoria distinguiu registos públicos, capturas históricas, outputs
+DNS diretos e leads de índices terceiros. Não foram executados scans nem
+testes de exploração, mas as consultas DNS guardadas impedem afirmar que
+não houve qualquer tráfego direto. Antes da submissão final, claims não
+verificados (ExifTool, Mapa de Pessoal 2026, ocupação atual de
+instalações e fornecedores TI) devem ser confirmados com fontes
+primárias ou removidos.

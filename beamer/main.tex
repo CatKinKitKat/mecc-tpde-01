@@ -1,0 +1,43 @@
+% TPDE Grupo 12 — apresentação transcrita para o template Beamer IPBeja.
+% Compilar neste diretório: XeLaTeX, Biber, XeLaTeX, XeLaTeX.
+\documentclass[aspectratio=169,t]{beamer}
+\usepackage[portuguese]{babel}
+\usepackage{fontspec}
+\setmainfont{EB Garamond}[Path=fonts/eb-garamond/,Extension=.otf,UprightFont=EBGaramond-Regular,ItalicFont=EBGaramond-Italic,BoldFont=EBGaramond-Bold,BoldItalicFont=EBGaramond-BoldItalic]
+\setsansfont{EB Garamond}[Path=fonts/eb-garamond/,Extension=.otf,UprightFont=EBGaramond-Regular,ItalicFont=EBGaramond-Italic,BoldFont=EBGaramond-Bold,BoldItalicFont=EBGaramond-BoldItalic]
+\usepackage{graphicx,booktabs,tabularx,array,amsmath,csquotes,longtable,calc,xurl}
+\usepackage[backend=biber,style=apa,sorting=nyt]{biblatex}
+\DeclareLanguageMapping{portuguese}{portuguese-apa}
+\addbibresource{main.bib}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\def\LTcaptype{table}
+\definecolor{ipbgreen}{RGB}{166,204,59}
+\definecolor{ipbforest}{RGB}{56,74,30}
+\usetheme{default}
+\usecolortheme[named=ipbforest]{structure}
+\setbeamercolor{title}{fg=ipbforest}
+\setbeamercolor{frametitle}{fg=ipbforest,bg=ipbgreen!20}
+\setbeamercolor{block title}{fg=ipbforest,bg=ipbgreen!35}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{frametitle continuation}{}
+\setbeamertemplate{bibliography item}{}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{caption}[numbered]
+\AtBeginEnvironment{frame}{\small}
+\AtBeginEnvironment{longtable}{\footnotesize}
+\setlength{\emergencystretch}{3em}
+
+\title[Reconhecimento Passivo]{Reconhecimento Passivo — Câmara Municipal de Sines}
+\subtitle{TPDE — Grupo 12 (Metodologia PTES)}
+\author{Gonçalo Amaro \and Gelson Kamapa}
+\institute{Escola Superior de Tecnologia e Gestão\\Instituto Politécnico de Beja}
+\titlegraphic{\includegraphics[height=1.1cm]{resources/ipbeja_logo.png}}
+\date{Beja, 2026}
+
+\begin{document}
+\begin{frame}[plain]\titlepage\end{frame}
+\begin{frame}{Estrutura}\tableofcontents[hideallsubsections]\end{frame}
+\input{slides/content.tex}
+\begin{frame}[allowframebreaks]{Referências Bibliográficas}\printbibliography\end{frame}
+\end{document}

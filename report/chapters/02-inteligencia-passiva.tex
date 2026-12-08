@@ -1,0 +1,498 @@
+A recolha de informação foi estruturada nas cinco áreas definidas no
+enunciado: identificação da organização e presença física, pegada lógica
+e de infraestrutura, análise de metadados e ficheiros expostos,
+inteligência sobre colaboradores e informação de negócio e
+relacionamentos.
+
+\section{Identificação da Organização e Presença
+Física}\label{identificauxe7uxe3o-da-organizauxe7uxe3o-e-presenuxe7a-fuxedsica}
+
+A Câmara Municipal de Sines é uma entidade da Administração Pública
+Local responsável pela gestão do concelho em áreas como urbanismo,
+educação, ambiente, ação social, cultura e proteção civil. Os elementos
+de identificação institucional e localização física foram cruzados entre
+o portal oficial \autocite{sines_pt}, o portal gov.pt
+\autocite{gov_pt_sines} e um PDF biográfico municipal arquivado em 2021
+\autocite{wayback_councillor_2021}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Identificação da organização e presença
+física}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Campo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Valor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fonte
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Campo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Valor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fonte
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Sede & Largo Ramos da Costa, 7520-159 Sines & \autocite{gov_pt_sines} \\
+Coordenadas & 37.9545722, -8.8641678 & \autocite{portal_autarquico} \\
+Telefone & 269 630 600 & \autocite{gov_pt_sines} \\
+Correio & \url{info@mun-sines.pt} (gov.pt); \url{geral@mun-sines.pt}
+(captura arquivada) & \autocite{gov_pt_sines,wayback_contact_2026} \\
+Portal & \url{www.sines.pt} & \autocite{sines_pt} \\
+NIPC/NIF & 502 563 010 (indicado por TRINTA; confirmação primária
+pendente) & \autocite{trinta_contratos_2026} \\
+Balcão & Referência a atendimento em Porto Covo; morada e funcionamento
+atuais não confirmados & captura arquivada
+\autocite{wayback_contact_2026} \\
+\end{longtable}
+
+O WHOIS de DNS.PT consultado em 2026-12-06 identifica o Município de
+Sines como titular registado de \texttt{sines.pt} (resposta retida em
+\texttt{recon/whois\_sines\_pt\_2026-12-06.txt}). Um aviso municipal
+arquivado de 2009 refere São Marcos e o edifício técnico no contexto de
+uma operação de loteamento ZIL II \autocite{aviso_zil2_2009}; isto não
+prova ocupação atual. Não houve observação visual direta nem validação
+de câmaras, perímetros ou controlos.
+
+\section{Pegada Lógica e de
+Infraestrutura}\label{pegada-luxf3gica-e-de-infraestrutura}
+
+O inventário combina WHOIS/RDAP, resultados de CT/Shodan, enumeração de
+subdomínios e outputs de consultas DNS guardadas. Os resultados
+\texttt{dig} são snapshots datados de 2026-11-28 e incluem consultas
+directas; não são evidência exclusivamente passiva nem estado atual.
+Nesse snapshot, \texttt{sines.pt} não devolveu resposta MX e
+\texttt{mun-sines.pt} devolveu um MX Microsoft EOP (Anexo J); ausência
+de resposta não prova ausência persistente.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Registos DNS observados}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Registo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Valor observado
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidência
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Registo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Valor observado
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidência
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A (\texttt{sines.pt}) & \url{195.23.140.168} & Anexo C \\
+NS (\texttt{sines.pt}) & \texttt{dns3}, \texttt{dns4}, \texttt{dns7},
+\texttt{dns8.cloudns.net} & Anexo C \\
+MX (\texttt{sines.pt}) & sem resposta no snapshot 2026-11-28 & Anexo
+C \\
+MX (\texttt{mun-sines.pt}) & pref. 10 →
+\url{munsines-pt0i.mail.protection.outlook.com} no snapshot 2026-11-28 &
+Anexo J \\
+\end{longtable}
+
+Os outputs DNS de 2026-11-28 associavam \texttt{sines.pt} a
+\texttt{195.23.140.168} e, nessa mesma data,
+\texttt{servicosonline.sines.pt}/\texttt{sig.sines.pt} a
+\texttt{213.228.152.6}/\texttt{.4} (Anexo J). RDAP/RIPE e índices de
+terceiros identificam operadores/blocos, mas não provam que a Câmara
+controla cada serviço, que o alojamento é dedicado ou que estes
+mapeamentos continuam atuais. Shodan lista hostnames alheios em
+\texttt{195.23.140.168} \autocite{shodan_shared_ip}, pelo que tecnologia
+observada nesse IP não deve ser atribuída a Sines.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Domínios e endereçamento observado em
+2026-11-28}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Domínio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+IP
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AS / PTR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nota
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Domínio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+IP
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AS / PTR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nota
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\url{sines.pt} & \url{195.23.140.168} & rota AS1897; \texttt{AS2860-MNT}
+& NOS Comunicações \\
+\url{servicosonline.sines.pt} & \url{213.228.152.6} & AS13156; PTR
+\texttt{netvisao.pt} & DNS snapshot 2026-11-28; service control
+unconfirmed \\
+\url{sig.sines.pt} & \url{213.228.152.4} & AS13156; PTR
+\texttt{netvisao.pt} & DNS snapshot 2026-11-28; service control
+unconfirmed \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Blocos de rede e sistemas autónomos}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Prefixo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Entidade
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AS
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Estado
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Prefixo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Entidade
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AS
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Estado
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\url{195.23.140.0/24} & NOS Comunicações, S.A. & rota AS1897; maintainer
+AS2860 & snapshot RIPE; não prova serviço municipal \\
+\url{213.228.152.0/24} & NOWO Communications, S.A. & AS13156 &
+RDAP/WHOIS snapshot; não prova serviço municipal \\
+\end{longtable}
+
+O output do backend RapidDNS (Anexo H) associa alguns endereços a
+subdomínios \texttt{centrodeartes.sines.pt} e
+\texttt{tasquinhas.sines.pt}; não foi preservado histórico DNS datado
+que associe esses endereços ao domínio raiz \texttt{sines.pt}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Endereços vistos em subdomínios / atribuições por
+confirmar}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Endereço histórico
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Atribuição
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Estado
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Endereço histórico
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Atribuição
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Estado
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\url{193.227.239.57} & RDAP atual: PT-3GNTW & associação a Sines não
+demonstrada \\
+\url{62.28.222.60} & RDAP atual: PTPRIME-DC & RapidDNS relaciona-o com
+subdomínios, não prova histórico do domínio raiz \\
+\url{193.126.238.122} & RDAP atual: NOS & RapidDNS relaciona-o com
+subdomínios, não prova histórico do domínio raiz \\
+\url{195.23.140.168} & RDAP: NOS & associação em snapshot DNS; hostnames
+partilhados em Shodan \\
+\end{longtable}
+
+Para além dos registos principais, a recolha passiva revelou os
+seguintes indicadores complementares:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Subdomínios (\texttt{subfinder}):} 17 nomes identificados
+  (Anexo E). Exemplos: \url{www.sines.pt},
+  \url{servicosonline.sines.pt}, \url{sig.sines.pt},
+  \texttt{biblioteca}, \texttt{arquivo}, \texttt{centrodeartes}.
+\item
+  \textbf{Certificados (\texttt{crt.sh}):} o artefacto guardado tem 16
+  linhas, 9 números de série únicos e 3 nomes; não são 16 certificados
+  distintos \autocite{crtsh}. CertSpotter devolveu uma emissão válida
+  até 2027-05-02 \autocite{certspotter_sines}; CT não prova serviço ou
+  vulnerabilidade.
+\item
+  \textbf{Shodan (lead):} o índice registou \texttt{213.228.191.205:443}
+  como Check Point/HTTP 403 e certificado ``FW-CMS VPN Certificate''; o
+  IP pertence a uma alocação NOWO. Não há prova de propriedade
+  municipal, funcionamento atual, vulnerabilidade ou má configuração
+  \autocite{shodan_cms_vpn_lead}.
+\item
+  \textbf{Etiquetas CVE no InternetDB (leads para laboratório, não
+  vulnerabilidades confirmadas):} o snapshot de 2026-12-06 para
+  \texttt{213.228.152.4} contém o CPE Apache HTTP Server 2.4.46 e as
+  etiquetas CVE-2021-40438 e CVE-2023-25690
+  \autocite{shodan_internetdb_213_228_152_4}. O bloco pertence à NOWO;
+  não se confirmou que o serviço/configuração pertença à Câmara ou que a
+  versão continue presente.
+\item
+  \textbf{Servidores DNS:} DNS.PT lista quatro nameservers ClouDNS; os
+  IPv4 associados não constam da resposta WHOIS preservada e não foram
+  validados nesta auditoria.
+\item
+  \textbf{Serviços externos:} o snapshot DNS de 2026-11-28 apontava para
+  um MX Microsoft EOP. Pesquisas limitadas não encontraram AnyConnect,
+  Citrix ou hashes de favicon; isso não prova inexistência.
+\end{itemize}
+
+\textbf{Relevância das etiquetas:} CVE-2021-40438 afeta Apache HTTP
+Server até 2.4.48, mas depende de uma configuração vulnerável de
+\texttt{mod\_proxy} \autocite{cve_2021_40438}. CVE-2023-25690 afeta
+versões até 2.4.55 apenas em determinadas configurações de
+\texttt{mod\_proxy} e regras de reescrita/proxy
+\autocite{cve_2023_25690}. O CPE e as etiquetas de um índice de
+terceiros não demonstram módulos ativos, pré-requisitos, vulnerabilidade
+ou atribuição municipal.
+
+\textbf{Proposta para a componente seguinte:} reproduzir ambos em VMs
+numa rede interna isolada no Proxmox, com Apache 2.4.46 e uma origem
+fictícia; comparar com versões corrigidas (2.4.49 ou posterior para
+CVE-2021-40438; 2.4.56 ou posterior para CVE-2023-25690). Não encaminhar
+tráfego para a Internet nem testar endereços, domínios ou serviços reais
+de Sines. Ver propostas: \texttt{proposal\_cve-2021-40438.md} e
+\texttt{proposal\_cve-2023-25690.md}.
+
+\section{Análise de Metadados e Ficheiros
+Expostos}\label{anuxe1lise-de-metadados-e-ficheiros-expostos}
+
+A pesquisa por ficheiros públicos (\texttt{site:sines.pt\ filetype:pdf})
+demonstrou que o portal institucional disponibiliza um volume
+significativo de documentos administrativos e financeiros. Embora a
+publicação cumpra deveres de transparência, estes ficheiros agregam
+nomes, contactos, estruturas orgânicas e dados orçamentais úteis para
+fases posteriores de engenharia social.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Documentos públicos e metadados}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Documento
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Achado
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Estado
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Documento
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Achado
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Estado
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+PDF de conselheiro & snapshot 2021 informa mandato 2017/2021, CDU e
+ausência de delegações & verificado como conteúdo histórico
+\autocite{wayback_councillor_2021} \\
+GOP 2025--2029 & 220 páginas de planeamento e orçamento & verificado
+\autocite{gop_2025_2029} \\
+Relatório Anual 2010 & 25 páginas; riscos de corrupção & verificado
+\autocite{relatorio_2010} \\
+Boletins & \emph{Sines em Agenda}, \emph{SINEENSE}, \emph{Sines
+Municipal} & resultados de pesquisa; não auditados individualmente \\
+6 PDFs / ExifTool & Xerox AltaLink C8135; iTextSharp; autores & pendente
+de verificação \\
+\texttt{Zone.Identifier} & \texttt{ZoneId=3};
+\texttt{HostUrl}/\texttt{ReferrerUrl} em \url{www.sines.pt} & artefacto
+local do Windows, não exposição da CMS \\
+\end{longtable}
+
+Relativamente aos seis PDFs referidos em notas preliminares de análise
+com ExifTool, a ausência dos ficheiros originais e do respetivo registo
+de saída impede a validação independente dos modelos de impressora,
+bibliotecas e autores. Importa ainda clarificar que o fluxo alternativo
+NTFS \texttt{Zone.Identifier} (\texttt{ZoneId=3}) é criado localmente
+pelo sistema operativo Windows no momento da transferência e não
+constitui uma fuga de metadados por parte do município.
+
+Por fim, \texttt{recon/wayback.json} preserva 20 linhas de uma consulta
+limitada a 20, entre 28 de março de 2007 e 25 de junho de 2016; não
+constitui inventário completo \autocite{wayback}. Pesquisas GitHub
+devolveram resultados ambíguos que não foram confirmados como fuga
+municipal; a pesquisa Pastebin foi inconclusiva e HIBP não foi
+consultado. Não se conclui que não existam fugas.
+
+\section{Inteligência sobre
+Colaboradores}\label{inteliguxeancia-sobre-colaboradores}
+
+A documentação arquivada permite descrever uma distribuição de pelouros
+em 2025, mas não validar cargos atuais. O PDF do despacho de afetação de
+pessoal citado no relatório não foi obtido; os nomes/unidades nele
+atribuídos permanecem por verificar. Endereços públicos
+\texttt{@mun-sines.pt} não validam um padrão de email de colaboradores.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Fontes de inteligência sobre
+colaboradores}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Fonte
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Achado
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Uso na análise
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Fonte
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Achado
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Uso na análise
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Despacho de afetação 2025 & PDF citado, não obtido nesta auditoria &
+nomes/unidades não confirmados; não usar como estrutura atual \\
+Despacho 45435/2025 & O PDF do ID 6613 e a captura arquivada do ID 6614
+são byte-idênticos
+\autocite{despacho_pelouros_2025,wayback_dispatch_6614_2025} &
+distribuição histórica dos pelouros, não cargos atuais \\
+PDF do conselheiro & captura arquivada de 2021 indica mandato 2017/2021,
+CDU e sem delegações & contexto histórico apenas
+\autocite{wayback_councillor_2021} \\
+LinkedIn & perfis não confirmados como trabalhadores & excluído por
+precaução \\
+Correio & endereços públicos \texttt{info@mun-sines.pt} e
+\texttt{geral@mun-sines.pt} & não valida padrão individual de
+colaboradores \\
+\end{longtable}
+
+O PDF arquivado do ID 6613 foi comparado byte a byte com a captura
+Wayback do ID 6614; os SHA-256 coincidem, pelo que a diferença é de
+URL/identificador e não de conteúdo
+\autocite{despacho_pelouros_2025,wayback_dispatch_6614_2025}. O
+documento indica o Despacho n.º 45435/2025, datado de 10/11/2025, e os
+três nomes/atribuições \autocite{despacho_pelouros_2025}. É evidência
+histórica, não de cargos atuais. Não se inferem nomes de TI ou aumento
+mensurável de risco a partir do PDF de afetação não obtido.
+
+\section{Informação de Negócio e
+Relacionamentos}\label{informauxe7uxe3o-de-neguxf3cio-e-relacionamentos}
+
+A dimensão financeira e contratual da autarquia fornece contexto sobre o
+volume de operações, projetos estratégicos e dependência de terceiros.
+Uma notícia municipal arquivada informa um orçamento 2026 de €41,467
+milhões \autocite{wayback_budget_news_2026}. TRINTA apresenta 191
+contratos e €8,9 milhões para janeiro--agosto de 2026, com base em dados
+BASE; é uma agregação secundária não reconciliada contrato a contrato
+\autocite{trinta_contratos_2026}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Informação de negócio e
+relacionamentos}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tema
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Achado
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Estado / Fonte
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tema
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Achado
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Estado / Fonte
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Orçamento 2026 & 41,467 M€ (≈ 41,5 M€) & notícia municipal arquivada
+\autocite{wayback_budget_news_2026} \\
+Contratos & 191 contratos, 8,9 M€, jan--ago 2026 & agregado secundário
+TRINTA; não validado em registos individuais
+\autocite{trinta_contratos_2026} \\
+Projetos & Portugal 2020 e PRR & verificado \autocite{projetos_sines} \\
+Contratação municipal & página arquivada descreve contratação
+eletrónica; concurso balnear 2024 não revalidado &
+\autocite{contratacao} \\
+DGAL & lista CIMAL, AMAGRA e entidade empresarial municipal & não prova
+fornecedores de TI ou acesso a sistemas \autocite{portal_autarquico} \\
+Mapa de Pessoal 2026 & 636 postos, 564 preenchidos, 72 vagos & claim não
+verificado; fonte não obtida \\
+Fornecedores TI & Aquasis, Visualforma, SECTOR ZERO, Wire Maze;
+55.832,41 € & soma/contratos 2026 não suportados pelos PDFs
+históricos \\
+\end{longtable}
+
+As páginas arquivadas listam categorias de projetos PRR/Portugal 2020,
+contratação municipal e relações institucionais; não demonstram por si
+só uma rede atual de fornecedores com acesso à infraestrutura
+\autocite{projetos_sines,contratacao,portal_autarquico}. O Mapa de
+Pessoal 2026 e a soma alegada de quatro fornecedores TI permanecem não
+verificados; documentos de 2015/2017 não provam contratos de 2026.

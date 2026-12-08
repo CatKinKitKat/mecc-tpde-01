@@ -1,0 +1,99 @@
+% TPDE Grupo 12 — relatório transcrito para o template IPBeja 2024.
+% Compilar neste diretório: XeLaTeX, Biber, XeLaTeX, XeLaTeX.
+\documentclass[12pt,a4paper,twoside,openright]{book}
+\usepackage[portuguese]{babel}
+\usepackage{fontspec}
+\setmainfont{EB Garamond}[Path=fonts/eb-garamond/,Extension=.otf,UprightFont=EBGaramond-Regular,ItalicFont=EBGaramond-Italic,BoldFont=EBGaramond-Bold,BoldItalicFont=EBGaramond-BoldItalic]
+\usepackage{microtype}
+\usepackage[a4paper,left=2cm,right=2cm,top=3cm,bottom=3cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{0pt}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{calc}
+\usepackage{caption}
+\captionsetup{labelfont=bf,textfont=it,labelsep=newline,justification=raggedright,singlelinecheck=false}
+\usepackage{listings}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\lstset{basicstyle=\ttfamily\fontsize{9}{11}\selectfont,breaklines=true,columns=fullflexible,numbers=left,numberstyle=\tiny,captionpos=t}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=apa,sorting=nyt]{biblatex}
+\DeclareLanguageMapping{portuguese}{portuguese-apa}
+\addbibresource{main.bib}
+\AtBeginBibliography{\setstretch{2}\setlength{\bibhang}{0.5cm}\setlength{\bibitemsep}{0pt}\setlength{\bibparsep}{0pt}}
+\defbibheading{ipbreferences}[Referências Bibliográficas]{\chapter*{\centering\bfseries #1}\addcontentsline{toc}{chapter}{#1}}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\fontsize{8}{10}\selectfont\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\fontsize{8}{10}\selectfont\thepage}\renewcommand{\headrulewidth}{0pt}}
+\usepackage{titlesec}
+\makeatletter
+\titleformat{\chapter}[display]{\normalfont\scshape}{\filcenter\fontsize{25}{30}\selectfont\@chapapp\ \thechapter}{0.5em}{\fontsize{25}{30}\selectfont\scshape\centering}
+\makeatother
+\titleformat{\section}{\normalfont\scshape\fontsize{17}{21}\selectfont}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\scshape\fontsize{14}{18}\selectfont}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\scshape\fontsize{12}{15}\selectfont}{\thesubsubsection}{0.6em}{}
+\renewcommand{\thesubsubsection}{\Alph{subsubsection}.}
+\titleformat{\paragraph}{\normalfont\bfseries\fontsize{12}{15}\selectfont}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{\baselineskip}{0pt}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\newcommand{\IPBInstitution}{Instituto Politécnico de Beja}
+\newcommand{\IPBSchool}{Escola Superior de Tecnologia e Gestão}
+\newcommand{\IPBProgramme}{Mestrado em Engenharia de Cibersegurança e Cibercrime}
+\newcommand{\IPBCourse}{Testes de Penetração e Desenvolvimento de Exploits}
+\newcommand{\IPBTitle}{Relatório de Teste de Penetração}
+\newcommand{\IPBSubtitle}{Reconhecimento Passivo da Câmara Municipal de Sines}
+\newcommand{\IPBAuthor}{Gonçalo Amaro e Gelson Kamapa}
+\newcommand{\IPBSupervisor}{Rui Silva}
+\newcommand{\IPBDeclaration}{Trabalho realizado no âmbito da unidade curricular de \IPBCourse.}
+\newcommand{\IPBYear}{2026}
+
+\begin{document}
+\frontmatter
+\begin{titlepage}
+  \thispagestyle{empty}\centering
+  \includegraphics[width=0.28\textwidth]{resources/ipbeja_logo.png}\par
+  \vspace{1.2cm}
+  {\large\IPBInstitution\par}{\large\IPBSchool\par}{\large\IPBProgramme\par}
+  \vspace{0.8cm}{\large\IPBCourse\par}
+  \vfill{\LARGE\bfseries\IPBTitle\par}
+  \vspace{0.5cm}{\large\IPBSubtitle\par}
+  \vfill{\large\IPBAuthor\par}\vspace{0.5cm}
+  {\large Beja\par}{\large\IPBYear\par}
+\end{titlepage}
+\cleardoublepage
+\thispagestyle{empty}
+\begin{center}
+  {\large\IPBInstitution\par}{\large\IPBSchool\par}{\large\IPBProgramme\par}
+  {\large\IPBCourse\par}\vspace{2cm}
+  {\LARGE\bfseries\IPBTitle\par}\vspace{0.5cm}{\large\IPBSubtitle\par}
+  \vspace{1cm}{\large\IPBAuthor\par}\vspace{1.5cm}\IPBDeclaration\par
+  \vspace{1cm}\IPBSupervisor\par\vfill Beja, \IPBYear
+\end{center}
+\clearpage
+\makeatletter\@openrightfalse\makeatother
+\input{frontmatter/abstracts.tex}
+\tableofcontents
+\cleardoublepage
+\makeatletter\@openrighttrue\makeatother
+\mainmatter
+\chapter{Resumo Executivo}\input{chapters/01-resumo-executivo.tex}
+\chapter{Inteligência Passiva}\input{chapters/02-inteligencia-passiva.tex}
+\chapter{Modelação de Ameaças}\input{chapters/03-modelacao-ameacas.tex}
+\chapter{Conclusão e Medidas de Recomendação}\input{chapters/04-conclusao.tex}
+\printbibliography[heading=ipbreferences,title={Referências Bibliográficas}]
+\chapter*{Anexos}
+\phantomsection
+\addcontentsline{toc}{chapter}{Anexos}
+\input{chapters/anexos.tex}
+\end{document}
