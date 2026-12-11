@@ -2,7 +2,7 @@
 
 **Fontes:** `normas_trab_academicos.pdf` e `normas_docs_academicos.pdf` (ambas identificam a 1.ª edição das normas homologadas em setembro de 2024) e `normas_ficheiro_latex.pdf` (material pedagógico de LaTeX, 03/11/2026). Os dois primeiros documentos são versões do mesmo normativo institucional; os respetivos critérios foram consolidados, sem duplicação. O terceiro ensina a preparar documentos em LaTeX; não substitui nem altera os valores gráficos oficiais. Quando os exemplos de aula divergem das normas, prevalecem as normas de 2024.
 
-> **Template exception:** the LaTeX templates use BibLaTeX `style=ieee` (numeric, citation order) because LEI/MECC/MIoT treat CS/engineering degrees as exempt from APA. This checklist still records the source APA rules.
+> **Template exception:** engineering degrees at IPBeja use IEEE numeric citations (BibLaTeX `style=ieee`, citation order). LEI/MECC/MIoT treat CS/engineering degrees as exempt from APA. This checklist still records the source APA rules.
 
 ## A. Estrutura e apresentação
 
