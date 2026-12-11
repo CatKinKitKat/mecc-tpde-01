@@ -45,18 +45,26 @@ Notas:
 - `24_terminal_internetdb.png` mostra a saída completa das seis consultas; a
   janela só revela a parte visível no momento da captura.
 
-## Street View (pendente)
+## Street View
 
-As capturas de Google Street View foram removidas porque as janelas não fechavam
-no sitio certo. Ficam apenas os pontos, para repetir com o formato correto:
+Capturas com os links exatos fornecidos (panorâmicas e ângulos definidos):
 
-| Local | Coordenadas (Nominatim) |
-|---|---|
-| Paços do Concelho / Largo Ramos da Costa | 37.9545901, -8.8644094 |
-| Porto Covo | 37.8517287, -8.7918410 |
-| São Marcos (Travessa de São Marcos) | 37.9551605, -8.8604377 |
-| Zona Industrial Ligeira 2 | 37.9582269, -8.8475583 |
+| # | Ficheiro | Local | Panorâmica |
+|---|---|---|---|
+| 35 | `35_sv_pacos_concelho.png` | Largo Ramos da Costa / Paços do Concelho | pano `mMnIyILereA79i6qbzJVaQ` |
+| 36 | `36_sv_porto_covo.png` | Baía de Porto Covo / Praia | mosaico `CIHM0ogKEICAgICEw9DL7QE` |
+| 37 | `37_sv_sao_marcos.png` | Travessa de São Marcos | pano `kMnheB4TGO5xzcJFi-7BYA` |
+| 38 | `38_sv_zil2.png` | ZIL 2 (132R.B) | pano `npUxnkP6JPJDJY3jjGxGEw` |
 
-Formato de link a usar (exemplo fornecido, Paços do Concelho):
+Links completos:
 
-@url:`https://www.google.com/maps/@37.9546424,-8.8645036,39a,75y,353.17h,91.3t/data=!3m7!1e1!3m5!1s5h6sqsaTQx5YZk4_nXaJtw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1.3039459915326717%26panoid%3D5h6sqsaTQx5YZk4_nXaJtw%26yaw%3D353.16521444683366!7i16384!8i8192?entry=ttu`
+@url:`https://www.google.com/maps/@37.9545953,-8.8644071,39a,75y,315.06h,77.46t/data=!3m7!1e1!3m5!1smMnIyILereA79i6qbzJVaQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D12.539061790526631%26panoid%3DmMnIyILereA79i6qbzJVaQ%26yaw%3D315.06009903983744!7i16384!8i8192?entry=ttu`
+
+@url:`https://www.google.com/maps/@37.8516774,-8.7917725,3a,75y,116.85h,90t/data=!3m8!1e1!3m6!1sCIHM0ogKEICAgICEw9DL7QE!2e10!3e11!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAM4Q-U9335rB10w2tOL2IknUIju_DeoGynLan97Jr7CMoJMrKEaf9yJyvAb7jJkzkKq30zkj4a84K6Oo4y8H2vJBu8aB1X6L5n5nQRHHCO2X7d01BMI4qVnUv67hV1k3IjAE3CGgckv0KA%3Dw900-h600-k-no-pi0-ya126.84647382509948-ro0-fo100!7i6912!8i3456?entry=ttu`
+
+@url:`https://www.google.com/maps/@37.9551804,-8.8604427,49a,90y,90t/data=!3m7!1e1!3m5!1skMnheB4TGO5xzcJFi-7BYA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DkMnheB4TGO5xzcJFi-7BYA%26yaw%3D0!7i16384!8i8192?entry=ttu`
+
+@url:`https://www.google.com/maps/@37.9582561,-8.8476248,71a,90y,90t/data=!3m7!1e1!3m5!1snpUxnkP6JPJDJY3jjGxGEw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DnpUxnkP6JPJDJY3jjGxGEw%26yaw%3D0!7i16384!8i8192?entry=ttu`
+
+Fotos de terreno (11 dezembro, entrada do edifício principal): `fotos_terreno/`,
+7 ficheiros JPEG copiados de `Downloads/gelson`.
