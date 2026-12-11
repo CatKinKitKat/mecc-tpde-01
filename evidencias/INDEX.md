@@ -44,3 +44,19 @@ Notas:
   evidência de registo usa RDAP de IPs (RIPE) e os ficheiros `whois_*.txt`.
 - `24_terminal_internetdb.png` mostra a saída completa das seis consultas; a
   janela só revela a parte visível no momento da captura.
+
+## Street View (pendente)
+
+As capturas de Google Street View foram removidas porque as janelas não fechavam
+no sitio certo. Ficam apenas os pontos, para repetir com o formato correto:
+
+| Local | Coordenadas (Nominatim) |
+|---|---|
+| Paços do Concelho / Largo Ramos da Costa | 37.9545901, -8.8644094 |
+| Porto Covo | 37.8517287, -8.7918410 |
+| São Marcos (Travessa de São Marcos) | 37.9551605, -8.8604377 |
+| Zona Industrial Ligeira 2 | 37.9582269, -8.8475583 |
+
+Formato de link a usar (exemplo fornecido, Paços do Concelho):
+
+@url:`https://www.google.com/maps/@37.9546424,-8.8645036,39a,75y,353.17h,91.3t/data=!3m7!1e1!3m5!1s5h6sqsaTQx5YZk4_nXaJtw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1.3039459915326717%26panoid%3D5h6sqsaTQx5YZk4_nXaJtw%26yaw%3D353.16521444683366!7i16384!8i8192?entry=ttu`
