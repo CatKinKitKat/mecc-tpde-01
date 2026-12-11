@@ -1,0 +1,121 @@
+=== 99_test_host (711693 bytes) ===
+%% 213.228.191.205 x o+  www.shodan.io/host/213.228.191.205  Maps Mordtor Developer More wr  ‘ SHODAN  Explore  Pricing  21 3-228- 1 91 205 B RegularView  >_RawData "D Timeline @ Whois (1.  // LAST SEEN: 2026-12-09  @® General Information  Hostn: pal-213-228-191-205. netvisao. pt  443  Domains /443 /7TCP (3 4 -07275279 ] | 2026-12-00T23:55:03  Countr Portugal Connectra Check Point Web Security httpd  City Lisbon WITP/1.1 403 Forbidden Date: wed, 09 Dec zoz  Organization  NOWO COMMUNICATIONS, SA.
+
+=== 02_shodan_search_hostname_sines (129963 bytes) ===
+% hostname:sines.pt-She X | +  www.shodan.io/searc  ™  Explore  Downloads  8443  TOPPRODUCTS _ icrosoft HTTPAPI httpd  Apache httpd  Jetty  Microsoft IS httpd  Pricing  hostname:sines pt  h:d  ~E 0 @  Account  i View Report  {0 View on Map  Access Granted: Want to get more out of your existing Shodan account? Check out everything you have access to.  1IS Windows Server [/  sines ot  7 netvisao.p NOWO COMMUNICATIONS, S.A. i Portugal, Agueda  Not Found [/  52-6 netvisao NOWO COMMUNICATIONS, S.A.  
+
+=== 03_shodan_search_wildcard_cert_cn (112590 bytes) ===
+v | % ssl.certsubjectcn:*.sin X |+  www.shodan.io/sea  NOWO COMMUNICATIONS, S.A. i Portugal, Agueda  ¢ B  213.228.152.4 [  sines ot 152-4 netvisao o NOWO COMMUNICATIONS, S.A.  i Portugal, Agueda  @ 6 .1  Not Found [/  - 152-5 netvisao o NOWO COMMUNICATIONS, S.A.  i Portugal, Agueda  Sectigo Public Server Authentication CA DV R36  I Organizaton Sectigo Limited  issued To - Common Name: “sines.pt  ) SSL Certificate HTTP/1.1 20  issued By o  - Common Name: server: Apache.  Sectigo Public Server con
+
+=== 04_shodan_search_ssl_wildcard (140630 bytes) ===
+% ssl:**sines.pt’ - Shodan X | +  s://www.shodan.io/sea TOP PORTS  3  8443  TOP PRODUCTS Microsoft HTTPAPI httpd Apache httpd Connectra Check Point Web Security httpd Jetty Microsoft IIS httpd  More...  1IS Windows Server [/  netvisao o NOWO COMMUNICATIONS, S.A.  1 portgal Agueca ~o  Not Found [/  - 152-6 netvisao o NOWO COMMUNICATIONS, S.A.  i Portugal, Agueda  213.228.191.205 ]  pal213-228-191-205 netvisao o NOWO COMMUNICATIONS, S A 1 Portugal,Lisbon  () SSL Certificate ssued By - Common Name:
+
+=== 05_shodan_search_ssl_mun_sines (101264 bytes) ===
+un-sines.pt”-Sho X | +  © % hitpsy/mwww.shodan.io/search?query=ssi%3A"me  * B0 0  Map: M  ‘ SHODAN  Expore  Downloads  Pricing | ssi‘mun-sines.pt" -  Account  i View Report 00 View on Map Q Advanced Search  Product Spotlight: A native deskiop app to access Shodan using your AP! key. Fast and optimized for power users. Check out Shodan Terminal.  213.228.191.205 ]  2026-1200m235503 ) SSL Certificate HTTP/1.1 ssued By te: wed, ¢ o 03 ot - Organizaton: ISl CHKPTMGMT.mun 2 ty: max-age= cludes: sines
+
+=== 06_shodan_search_fwcms_cert (104731 bytes) ===
+%% ssl.certsubject.cnFW-C X |+  © % hipsy/mww.shodan.io/search?query=ss|.cert  * B0 0  Map: M  ‘ SHODAN Explore  Downloads  Pricing ssl.cert subject.cnFW-CMS VPN Certificate” -  Account  i View Report 00 View on Map Q Advanced Search  Access Granted: Want to get more out of your existing Shodan account? Check out everything you have access to.  213.228.191.205 ]  2026-1200m235503 ) SSL Certificate HTTP/1.1 ssued By te: wed, ¢ o 03 ot - Organizaton: ISl CHKPTMGMT.mun 2 ty: max-age= cludes: sines.
+
+=== 07_shodan_search_port8443 (97996 bytes) ===
+%% hostnamessines.ptport: X |+  G % hitpsy/mww.shodan.io/search?query=hostnam;  Map: M  * B0 0  ‘ SHODAN  Expore  Downloads  Pricing  T R &  i View Report  Account  00 View on Map Q Advanced Search  Product Spotlight: A native desktop app to access Shodan using your AP key. Fast and optimized for power users. Check out Shodan Terminal I Error 404 - Not Found [/  a0e12asTar 2648 () SSL Certificate HTTP/1.1 vty content-Type S - Common Name: Content-Len NOWO COMMUNICATIONS, SA Z . Sectigo Public Se
+
+=== 08_shodan_host_195.23.140.168 (708977 bytes) ===
+%% 195.23.140.168 x o+  ttps://www.shodan.io/host/195.23.140.168  Vors o y e T I R  Explore  Downloads  Pricing  Anjos .  Rossas  © OpenhapTiles Satslite®MapTiler © OperiStresilap contributors  // LAST SEEN: 2026-12-11  @® General Information 5%, Open Ports  educacao. cm-pontedelima. pt 443 195-23-140-168.net.novis.pt  Domains  Country  City  cm-pontedelima.pt | | novis.pt  /7 80/TCP{} 4  Portugal Object moved permanently  HTTP/1.1 301 Moved Permanently  Braga Location: https://educacao.cn-ponte
+
+=== 09_internetdb_195.23.140.168 (34021 bytes) ===
+v | @ internetdb.shodan.io/1¢ X | +  <« > ¢ ttps:/internetdb.shodan.io/195.23.140.168 “E D ®  pretty-print (1  ("cpes™: ["cpe:/a:f5:nginx", "cpe:/a:ruby-lang:Tuby", "cpe:/a: Tubyonrails:Tails", “cpe:/a:jquery: jquery”], "hostnames" : [*195-23-140-168.net.novis . pt" .sines. wiremaze.con"] .23.140. [80,443] , "tags (1. “vulns®: (1}  
+
+=== 10_internetdb_213.228.152.6 (31016 bytes) ===
+v | @ internetdb.shodan.io/21 X | +  <« > ¢ ttps://internetdb.shodan.io/  pretty-print (1  cpe:/o:microsoft:wi hostnames" i .228.152. 4431, "tags”: [1,"vulns": [1}  
+
+=== 11_internetdb_213.228.152.4 (100848 bytes) ===
+pretty.  @ internetdb.shodan.io/2 ' x | +  —print (]  internetdb.shodan.io;  33007" 34032" 26377" 34355~ 28388"  cpe:/azoracl  CVE-2024-4741' CVE-2026-73637 CVE-2022-4304' CVE-2025-69420 CVE-2024-39573 CVE-2026-4224: CVE-2021-30641 CVE-2026-42528 CVE-2026-15308 CVE-2021-26691 CVE-2021-36160 CVE-2023-2650! CVE-2025-11143 CVE-2026-6790! CVE-2023-0464 CVE-2024-13009  Te", "cpe:/a:apache:http_server:2.4.46 est-213-228-152-4.netvisao.pt"], "ip CVE-2009-1390" , " CVE-2019-17567  . "CVE-2026-2838 CVE-2
+
+=== 12_internetdb_193.126.238.122 (30571 bytes) ===
+v | @ internetdb.shodan.io/1¢ X | +  <« > ¢ ttps://internetdb.shodan.io/193.12  pretty-print (1  [1, "hostnames" : [*193-126-238-122.net . static.novis.pt"],"ip":"193.126.238.122", "ports" : [80,179,443]  
+
+=== 13_internetdb_62.28.222.60 (27865 bytes) ===
+v | @ internetdb.shodan.io/6. X | +  <« > ¢ ttps://internetdb.shodan.io/6.  pretty-print (1  ("detail”:"No information available"}  
+
+=== 14_internetdb_193.227.239.57 (97461 bytes) ===
+@ internetdb.shodan.io/ 1 x | +  internetdb.shodan.io/193  h:d  ~E 0 @  29167" 54872" s6154"  48005~ 34708~ 24059" 13176~  CVE-2013-0941" CVE-2018-5407' CVE-2024-38476 CVE-2020-13938 CVE-2026-34032 CVE-2016-4975'  "CVE-2020-1971' "CVE-2025-58098 CVE-2020-1927" CVE-2017-3737' "CVE-2026-63686" CVE-2022-22721 "CVE-2021-26691" "CVE-2013-4365 CVE-2026-34180 "CVE-2021-32786 CVE-2012-3526" CVE-2007-4723' CVE-2025-9232" "CVE-2018-1301  penssl:openssl:1.0.2k ,"links.diarias.con", "api.diarias.con”  CVE-2
+
+BATCH2_DONE
+=== 20_terminal_dns (102062 bytes) ===
+v | @ internetdb.shodan.io/1¢ X | +  « > ¢ ttps://internetdb.shodan.io/193 9.57 * B0 [}  pretty-print (1  ("cpes™: ["cpe:/a:apache:http_server:2.4.6","cp penss1:openssl:1.0.2k", "cpe:/o:centos: centos”], "hostnames": ["dev-api.diarias.con”, "app.diarias.con”, "pt-vrt-16.3gnt.net", “dev-  2pp . diarias. con” , "www.diarias.con”, "menudodia.pt”, "links.diarias.con", "api.diarias.con”, "diarias.con",
+
+=== 21_terminal_dns_auth (102062 bytes) ===
+v | @ internetdb.shodan.io/1¢ X | +  « > ¢ ttps://internetdb.shodan.io/193 9.57 * B0 [}  pretty-print (1  ("cpes™: ["cpe:/a:apache:http_server:2.4.6","cp penss1:openssl:1.0.2k", "cpe:/o:centos: centos”], "hostnames": ["dev-api.diarias.con”, "app.diarias.con”, "pt-vrt-16.3gnt.net", “dev-  2pp . diarias. con” , "www.diarias.con”, "menudodia.pt”, "links.diarias.con", "api.diarias.con”, "diarias.con",
+
+=== 22_terminal_mx_ptr (97461 bytes) ===
+@ internetdb.shodan.io/ 1 x | +  internetdb.shodan.io/193  h:d  ~E 0 @  29167" 54872" s6154"  48005~ 34708~ 24059" 13176~  CVE-2013-0941" CVE-2018-5407' CVE-2024-38476 CVE-2020-13938 CVE-2026-34032 CVE-2016-4975'  "CVE-2020-1971' "CVE-2025-58098 CVE-2020-1927" CVE-2017-3737' "CVE-2026-63686" CVE-2022-22721 "CVE-2021-26691" "CVE-2013-4365 CVE-2026-34180 "CVE-2021-32786 CVE-2012-3526" CVE-2007-4723'
+
+=== 23_terminal_rdap (97461 bytes) ===
+@ internetdb.shodan.io/ 1 x | +  internetdb.shodan.io/193  h:d  ~E 0 @  29167" 54872" s6154"  48005~ 34708~ 24059" 13176~  CVE-2013-0941" CVE-2018-5407' CVE-2024-38476 CVE-2020-13938 CVE-2026-34032 CVE-2016-4975'  "CVE-2020-1971' "CVE-2025-58098 CVE-2020-1927" CVE-2017-3737' "CVE-2026-63686" CVE-2022-22721 "CVE-2021-26691" "CVE-2013-4365 CVE-2026-34180 "CVE-2021-32786 CVE-2012-3526" CVE-2007-4723'
+
+=== 24_terminal_internetdb (97461 bytes) ===
+@ internetdb.shodan.io/ 1 x | +  internetdb.shodan.io/193  h:d  ~E 0 @  29167" 54872" s6154"  48005~ 34708~ 24059" 13176~  CVE-2013-0941" CVE-2018-5407' CVE-2024-38476 CVE-2020-13938 CVE-2026-34032 CVE-2016-4975'  "CVE-2020-1971' "CVE-2025-58098 CVE-2020-1927" CVE-2017-3737' "CVE-2026-63686" CVE-2022-22721 "CVE-2021-26691" "CVE-2013-4365 CVE-2026-34180 "CVE-2021-32786 CVE-2012-3526" CVE-2007-4723'
+
+=== 25_terminal_rdap_domain (97461 bytes) ===
+@ internetdb.shodan.io/ 1 x | +  internetdb.shodan.io/193  h:d  ~E 0 @  29167" 54872" s6154"  48005~ 34708~ 24059" 13176~  CVE-2013-0941" CVE-2018-5407' CVE-2024-38476 CVE-2020-13938 CVE-2026-34032 CVE-2016-4975'  "CVE-2020-1971' "CVE-2025-58098 CVE-2020-1927" CVE-2017-3737' "CVE-2026-63686" CVE-2022-22721 "CVE-2021-26691" "CVE-2013-4365 CVE-2026-34180 "CVE-2021-32786 CVE-2012-3526" CVE-2007-4723'
+
+BATCH3_DONE
+=== 20_terminal_dns (60354 bytes) ===
+> tmp : sleep — Konsole v oA X [ NewTab_ [0 split view v B paste Q Find =  === A/NS/MX/TXT sines.pt ===  195.23.140.168  SNs -  dns8. cloudns . net  dns4. cloudns . net  dns3. cloudns . net  dns7. cloudns . net  R  - TXT ---  "_globalsign-domain-verification=0seWdDZsnMD2JHqPdi3d9fJ6xEbimrfGOaLPu@O7R7 "  === subdomains ===  213.228.152.6  213.228.152.4  1 
+
+=== 21_terminal_dns_auth (57996 bytes) ===
+> tmp : sleep — Konsole VoA X [ New Tab_ [ split View v B paste Q Find =  === @dns3.cloudns.net ===  servicosonline.sines.pt. 3600 IN A 213.228.152.6  sig.sines.pt 3600 IN A 213.228.152.4  sines.pt 3600 IN NS dns4.cloudns.net  sines.pt 3600 IN NS dns7.cloudns.net  sines.pt 3600 IN NS dns8.cloudns.net  sines.pt 3600 IN NS dns3.cloudns.net 
+
+=== 22_terminal_mx_ptr (51913 bytes) ===
+> tmp : sleep — Konsole v oA X [ NewTab_ [0 split view v B paste Q Find =  === mun-sines.pt MX ===  10 munsines-pt@i.mail.protection.outlook.com  === MX host A ===  52.101.185.114  52.101.91.153  52.101.103.137  52.101.209.153  === PTR 195.23.140.168 ===  195-23-140-168.net.novis.pt  1 
+
+=== 23_terminal_rdap (43594 bytes) ===
+> tmp : sleep — Konsole VoA X [ New Tab_ [ split View v B paste Q Find =  === RDAP 213.228.191.205 ===  {"rdapConformance”: ["rdap_level 0"],"lang":"en","errorcode”:404,"title":"No RDAP service is available for this resource"}  === RDAP 213.228.152.4 === 
+
+=== 24_terminal_internetdb (245007 bytes) ===
+> tmp : sleep — Konsole v oA X [ NewTab_ [0 split view v B paste Q Find = -2026-22796", "CVE-2026-7383", "CVE-2022-0778", "CVE-2023-36478", "CVE-2024-43204", "CVE-2021-3449", "CVE-2025-9231", "CVE-2026-33007", "CVE-2025-69420", "CVE-2021-4160", "CVE-2023-4807", "CVE-2026-44185" ., "CVE-2022-2255", "CVE-2025-9230", "CVE-2013-2765", "CVE-2026-54874", "CVE-2026-0864", "CVE-2022-2068", "CVE-2021-44224
+
+=== 25_terminal_rdap_domain (40012 bytes) ===
+> tmp : sleep — Konsole VoA X [ New Tab_ [ split View v B paste Q Find =  === RDAP sines.pt ===  {"rdapConformance”: ["rdap_level 0"],"lang":"en","errorcode”:404,"title":"No RDAP service is available for this resource"} 
+
+BATCH3B_DONE
+=== 23_terminal_rdap (36048 bytes) ===
+> evidencias : sleep — Konsole v oA X [ NewTab_ [0 split view v B paste Q Find =  === RDAP 213.228.191.205 ===  === RDAP 213.228.152.4 ===  1 
+
+=== 25_terminal_rdap_ip (33564 bytes) ===
+> evidencias : sleep — Konsole v oA X [ New Tab_ [ split View v B paste Q Find = === RDAP 195.23.140.168 === 
+
+BATCH3C_DONE
+=== 23_terminal_rdap (141320 bytes) ===
+> evidencias : sleep — Konsole VoA X [ NewTab_ [0 split view v B paste Q Find = "cidre_cidrs” : [ { "véaprefix” "213.228.191.0", "length” 24 1. “status” [ "active” ], “entities” [{ "handle"” “"AS13156-MNT", "vcardArray” [ "vcard”, [ [ "version”, { }, "text", "4.e" ], [ "fn", { }, "text”, "AS13156-MNT" ], [ “kind", { }, "text”, "individual” ] ] ], "roles” [ "registrant” ], "links” [{ "value” "https://rdap.db.ripe.net/ip/213.228.191.205", "rel” : "self”, “href” "https://rdap.db.ripe.net/entity/AS13156-MNT" oA "value” “http://www === RDAP 213.228.152.4 === { "handle"” "213.228.152.0 - 213.228.152
+
+=== 25_terminal_rdap_ip (128570 bytes) ===
+> evidencias : sleep — Konsole VoA X [ NewTab_ [0 split view v B paste Q Find = === RDAP 195.23.140.168 === { "handle"” "195.23.140.0 - 195.23.140.255", "startAddress” "195.23.140.0", "endAddress” "195.23.140.255", "ipVersion” : "v4", “name” "NOS™, “type” "ASSIGNED PA", “country” "PTT, "parentHandle"” "195.23.0.@ - 195.23.255.255", "cidre_cidrs” : [ { "véaprefix” "195.23.140.0", "length” 24 1. “status” [ "active” ], "entities” : [ { "handle"” "AS2860-MNT", "vcardArray” : [ "vcard”, [ [ "version”, { }, "text”, "4.0" ], [ "fn", { }, "text”, "AS2860-MNT" ], [ "kind”, { }, “"text”, "individual” ] 
+
+BATCH3D_DONE
+=== 30_crt_sh_sines (139215 bytes) ===
+Certificates,  ertshiD  21550150786  14984410393  21550227178  10820279957  14959902175  10811267546  7678330401  5805270757  5798708524  5104581566  4848154314  4848154357  Criteria  Identity Search  Type: Identity  Match: ILIKE  Search: ‘sines.pt’  Not Before | Not After  2025-10-07  2024-10-18  2024-10-18  2023-10-18  2023-10-18  2022-10-04  2022-10-04  2021-12-15  2021-12-15  2021-09-10  2021-07-11  2021-07-11  2026-11-28  2025-11-19  2025-11-19  2024-11-18  2024-11-18  2023-11-05  2023-11-0
+
+=== 31_github_search_sines (39841 bytes) ===
+v | © Two-factor authenticatic X | +  github.com/s: t web o™ %  Connecting to your device  
+
+=== 32_wayback_cdx_sines (133484 bytes) ===
+v | @ webarchiveorg/cdw/se X |+  ¢« > ¢ web.archive.org/cdx/search/cdxau  pretty-print (1  [["urlkey","timestamp", "original®, “mimetype","statuscode","digest","length"] ["pt,sines)/","20070328014709" , "http: //www.sines.pt:80/" , “text/html", 200", "2BIDAP7P37RAZZ2LCHYZNNQLICHFATGR ?“;é,sines)/ "20080219093506" , "http: //www.sines.pt/", “text/html","200" , "DCV2U7DIZUXNWXEECGL2YUAXPGFSSAKO" , "7885" ["pt.sines)/","20080314160653" , "http://wa. sines.pt/" , "text/htnl" , "200"  "RTL2JEKSDHQMHI
+
+=== 33_rdap_web_213.228.191.205 (34714 bytes) ===
+v @ rdap.org/domain/213.2 X +  s://rdap.org/doma  pretty-print (  “rdapConformance: “rdap_level 0"  “title": "No RDAP service is available for this resource”  
+
+=== 34_sines_pt_home (358501 bytes) ===
+~  H Municipio de Sines x|+  > @ o sines.pt  ines  MUNICIPIO  dORTO COU¢ \J ) - = «PORL: Y0 NATAL ALDEIA  *  COVO RECEBE FEIRA DE \12 E 13 DE DEZEMBRO  noticias (+) | O veletimmunicipal alertas (+) 
+
+BATCH4_DONE
+=== 31_github_search_sines (163470 bytes) ===
+~ ) Repository searchresull X | +  hitps://github.com/search?q=sines.p epositories  = ) Qsinespr  Filter by 0 results (79 ms) Sortby: Bestmatch -~ | [] Save  <> Code 325 Repositories  Issues  Pull requests [Il\ AT resources Your search did not match any repositories  ©) Discussions However we found 1.8k commits and 325 code results that matched your search  A Users query. Alternatively try one of the tips below.  < Commits Search across an organization @ Packages  0 wikis  Saved searches  < Topi
+
+=== 33_rdap_web_213.228.191.205 (99270 bytes) ===
+v | @ rdap.dboripenetip/213 X | +  s://rdap.db.ripe.net  pretty-print (1  i “handle” : "213.228.191.0 - 213.228.191.255 “startAddress 213.228.191.0 “endAddress” : "213.228.191.255 “ipversion “name” : "NOWO' “type" : "ASSIGNED PA" “country” : "PT “parentHandle” : "213.228.128.0 - 213.228.191.255" “cidre_cidrs® : [ { vaprefix” : "213.228.191.0 “length" : 24 )1, "status” : [ "active” ] "entities” : [ { handle” : "AS13156-MNT vcardarray” : [ “vcard [ "version®, { }, "text®, "4.0" 1, [ "fn", { }, "te
+
+=== 30_crt_sh_sines (159906 bytes) ===
+i csv)  (sson Idenhfy Search .ﬁ N v Criteria Type: Identity Match: ILKE _Search: sines.pt Certificates crtshiD  NotBefore | NotAfter | CommonName Matching Identities IssuerName  21550150786 2025-10-07 | 2026-11-08  *.sines.pt *.sines.pt £._0=Globalsign nv-sa. Ch=Globalsign GCC R6 AlphaSsL CA 2025 sines.pt  14984410393 | 2024-10-18 | 2025-11-19 | *.sines.pt *.sines.pt 0-Globalsign nv-sa. CN-Globalsign GCC R6 AlphassL Ch 2023 sines.pt  21550227178 2024-10-18 | 2025-11-19  *.sines.pt *.sines.pt 0-G
+
+BATCH5_DONE
